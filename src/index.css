@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Larger screens / zoomed-out browsers: scale everything up so the page fills the width */
+@media (min-width: 1700px) {
+  html { font-size: 18px; }
+}
+@media (min-width: 2200px) {
+  html { font-size: 21px; }
+}
+
+body {
+  @apply bg-base text-ink font-body antialiased;
+  background-image:
+    radial-gradient(1100px 600px at 88% -8%, rgba(56, 189, 248, 0.14), transparent 60%),
+    radial-gradient(900px 600px at -8% 38%, rgba(59, 130, 246, 0.10), transparent 60%),
+    radial-gradient(900px 600px at 100% 85%, rgba(56, 189, 248, 0.08), transparent 60%);
+  background-attachment: fixed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::selection {
+  background: #38bdf8;
+  color: #0a1220;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
