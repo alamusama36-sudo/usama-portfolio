@@ -44,7 +44,7 @@ export default function Projects() {
                     {p.skills.map((s) => (
                       <li
                         key={s}
-                        className="rounded-md border border-line bg-base px-2.5 py-1 text-xs font-medium text-ink"
+                        className="rounded-md border border-line bg-canvas px-2.5 py-1 text-xs font-medium text-ink"
                       >
                         {s}
                       </li>

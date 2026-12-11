@@ -14,7 +14,7 @@ html {
 }
 
 body {
-  @apply bg-base text-ink font-body antialiased;
+  @apply bg-canvas text-ink font-body antialiased;
   background-image:
     radial-gradient(1000px 600px at 80% -20%, rgba(194, 239, 133, 0.05), transparent 60%),
     linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),

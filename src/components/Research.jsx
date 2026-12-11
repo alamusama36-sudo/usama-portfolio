@@ -50,7 +50,7 @@ export default function Research() {
                 </div>
               </div>
 
-              <div className="border-t border-line bg-base/60 p-6 sm:p-9 lg:border-l lg:border-t-0 lg:p-8">
+              <div className="border-t border-line bg-canvas/60 p-6 sm:p-9 lg:border-l lg:border-t-0 lg:p-8">
                 <p className="mb-5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate">
                   Key findings
                 </p>

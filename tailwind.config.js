@@ -8,7 +8,7 @@ export default {
       },
       animation: { spinSlow: "spinSlow 18s linear infinite" },
       colors: {
-        base: "#0B100E",
+        canvas: "#0B100E",
         card: "#121916",
         ink: "#F2F4EE",
         slate: "#9CA8A1",

@@ -30,7 +30,7 @@ export default function Gallery() {
           {gallery.map((item, index) => (
             <Reveal key={item.title} delay={index * 0.06} className="sm:col-span-2 lg:col-span-2">
               <article className="group h-full overflow-hidden rounded-2xl border border-line bg-card">
-                <div className="relative aspect-[1.55] overflow-hidden bg-base">
+                <div className="relative aspect-[1.55] overflow-hidden bg-canvas">
                   {item.image ? (
                     <img
                       src={item.image}
@@ -41,13 +41,13 @@ export default function Gallery() {
                   ) : (
                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_50%_45%,rgba(194,239,133,0.08),transparent_58%)] p-6 text-slate">
                       <BuildingSketch />
-                      <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-line bg-base/90 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-slate">
+                      <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas/90 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-slate">
                         <LuImagePlus size={13} aria-hidden="true" />
                         Add project photo
                       </span>
                     </div>
                   )}
-                  <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-base/75 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-amber backdrop-blur">
+                  <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-canvas/75 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-amber backdrop-blur">
                     {item.category}
                   </span>
                 </div>
@@ -75,7 +75,7 @@ export default function Gallery() {
           ].map((photo, index) => (
             <Reveal key={photo.image} delay={0.15 + index * 0.05} className="min-w-0">
               <figure className="overflow-hidden rounded-2xl border border-line bg-card">
-                <div className="aspect-video bg-base p-2 sm:p-3">
+                <div className="aspect-video bg-canvas p-2 sm:p-3">
                   <img
                     src={photo.image}
                     alt={photo.alt}

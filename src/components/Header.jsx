@@ -24,7 +24,7 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/80 bg-base/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-line/80 bg-canvas/90 backdrop-blur-xl">
       <div className="mx-auto flex max-w-[88rem] items-center justify-between px-5 py-3.5 sm:px-8 lg:px-12">
         <a href="#top" className="flex items-center gap-3">
           <span className="flex h-9 w-9 items-center justify-center rounded-full border border-amber/50 font-display text-xs font-semibold tracking-wide text-amber">

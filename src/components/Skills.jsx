@@ -129,7 +129,7 @@ export default function Skills() {
                   {group.items.map((item) => (
                     <li
                       key={item.name}
-                      className="flex min-h-14 items-center gap-2.5 rounded-xl border border-line/70 bg-base/70 px-2.5 py-2 text-sm leading-snug text-ink transition-colors hover:border-amber/30 hover:bg-amber-soft/60 sm:px-3"
+                      className="flex min-h-14 items-center gap-2.5 rounded-xl border border-line/70 bg-canvas/70 px-2.5 py-2 text-sm leading-snug text-ink transition-colors hover:border-amber/30 hover:bg-amber-soft/60 sm:px-3"
                     >
                       <Logo item={item} />
                       <span>{item.name}</span>
@@ -146,7 +146,7 @@ export default function Skills() {
                       {group.supporting.map((item) => (
                         <li
                           key={item.name}
-                          className="inline-flex items-center gap-2 rounded-lg border border-line/70 bg-base/70 py-1.5 pl-1.5 pr-2.5 text-xs font-medium text-ink"
+                          className="inline-flex items-center gap-2 rounded-lg border border-line/70 bg-canvas/70 py-1.5 pl-1.5 pr-2.5 text-xs font-medium text-ink"
                         >
                           <Logo item={item} />
                           <span>{item.name}</span>
