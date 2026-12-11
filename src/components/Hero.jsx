@@ -1,170 +1,106 @@
-import { motion, useReducedMotion } from "framer-motion";
-import {
-  LuBadgeCheck,
-  LuHardHat,
-  LuCalculator,
-  LuClipboardList,
-  LuMapPin,
-  LuArrowUpRight,
-} from "react-icons/lu";
+import { motion } from "framer-motion";
+import { LuArrowDown, LuArrowUpRight, LuBadgeCheck, LuDownload, LuMapPin } from "react-icons/lu";
 import { FaLinkedin } from "react-icons/fa";
 import { profile } from "../data.js";
 
-const fade = {
-  hidden: { opacity: 0, y: 20 },
-  show: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: 0.08 * i, duration: 0.55, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
-
-const focus = [
-  { icon: LuHardHat, label: "Site supervision" },
-  { icon: LuClipboardList, label: "Quantity surveying" },
-  { icon: LuCalculator, label: "Cost estimation" },
-];
-
 export default function Hero() {
-  const reduce = useReducedMotion();
   return (
-    <section id="top" className="relative overflow-x-clip text-white">
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-sky-500/25 blur-3xl"
-        animate={reduce ? {} : { x: [0, -30, 0], y: [0, 24, 0] }}
-        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-blue-500/20 blur-3xl"
-        animate={reduce ? {} : { x: [0, 28, 0], y: [0, -20, 0] }}
-        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <div className="relative mx-auto grid max-w-[88rem] items-center gap-14 px-5 pb-16 pt-14 sm:px-8 sm:pt-20 lg:px-12 lg:grid-cols-[1.35fr_1fr] lg:pb-24">
-        <div>
-          <motion.div
-            custom={0}
-            initial="hidden"
-            animate="show"
-            variants={fade}
-            className="inline-flex items-center gap-2 rounded-full border border-sky-300/30 bg-white/10 px-4 py-1.5 text-sm font-medium text-sky-200"
-          >
-            <LuBadgeCheck size={16} aria-hidden="true" />
-            PEC Registered Engineer
-          </motion.div>
-
-          <motion.h1
-            custom={1}
-            initial="hidden"
-            animate="show"
-            variants={fade}
-            className="mt-6 font-display text-[2.1rem] font-extrabold leading-[1.05] tracking-tight text-white sm:whitespace-nowrap sm:text-5xl lg:text-6xl xl:text-[4.25rem]"
-          >
-            Engr.{" "}
-            <span className="bg-gradient-to-r from-sky-300 to-blue-400 bg-clip-text text-transparent">
-              Usama Alam
-            </span>
-          </motion.h1>
-
-          <motion.h2
-            custom={1.5}
-            initial="hidden"
-            animate="show"
-            variants={fade}
-            className="mt-4 font-display text-xl font-medium text-white/85 sm:text-2xl"
-          >
-            Building what lasts, costing it right
-          </motion.h2>
-
+    <section id="top" className="relative overflow-hidden border-b border-line">
+      <div className="hero-grid absolute inset-0 opacity-40" aria-hidden="true" />
+      <div className="relative mx-auto grid max-w-[88rem] items-center gap-12 px-5 pb-20 pt-16 sm:px-8 sm:pb-24 sm:pt-24 lg:grid-cols-[1.2fr_0.8fr] lg:px-12 lg:py-32">
+        <div className="relative z-10">
           <motion.p
-            custom={2}
-            initial="hidden"
-            animate="show"
-            variants={fade}
-            className="mt-5 max-w-xl text-lg leading-relaxed text-white/70"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-amber"
           >
-            I'm <span className="font-semibold text-white">Usama Alam</span>, a civil
-            engineer from COMSATS University Islamabad with trainee experience on
-            live construction projects and published research on cementless paving
-            materials.
+            <span className="h-1.5 w-1.5 rounded-full bg-amber" />
+            Civil engineer · Abbottabad, Pakistan
           </motion.p>
-
-          <motion.div
-            custom={3}
-            initial="hidden"
-            animate="show"
-            variants={fade}
-            className="mt-7 flex flex-wrap gap-2.5"
+          <motion.h1
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.08, duration: 0.55 }}
+            className="mt-7 max-w-4xl font-display text-5xl font-semibold leading-[0.98] tracking-[-0.06em] text-ink sm:text-7xl lg:text-[6.25rem]"
           >
-            {focus.map((f) => (
-              <span
-                key={f.label}
-                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white"
-              >
-                <f.icon size={16} className="text-sky-300" aria-hidden="true" />
-                {f.label}
-              </span>
-            ))}
-          </motion.div>
-
-          <motion.div
-            custom={4}
-            initial="hidden"
-            animate="show"
-            variants={fade}
-            className="mt-9 flex flex-wrap items-center gap-4"
+            Building with
+            <span className="block text-amber">intent.</span>
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.16, duration: 0.55 }}
+            className="mt-7 max-w-xl text-base leading-7 text-slate sm:text-lg sm:leading-8"
           >
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 font-medium text-[#0A1220] transition-colors hover:bg-sky-100"
-            >
-              Get in touch
-              <LuArrowUpRight size={18} aria-hidden="true" />
+            I’m <span className="font-medium text-ink">Usama Alam</span>, a PEC
+            registered civil engineer focused on thoughtful site execution,
+            practical project planning, and resilient materials.
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.24, duration: 0.5 }}
+            className="mt-9 flex flex-wrap items-center gap-3"
+          >
+            <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-amber px-5 py-3 text-sm font-semibold text-charcoal transition-colors hover:bg-white">
+              Explore my work <LuArrowUpRight size={16} aria-hidden="true" />
+            </a>
+            <a href="#about" className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-amber/60">
+              More about me <LuArrowDown size={16} aria-hidden="true" />
             </a>
             <a
-              href="#research"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-7 py-3.5 font-medium text-white transition-colors hover:border-sky-300 hover:text-sky-200"
+              href="/resume.pdf"
+              download="Usama_Alam_CV.pdf"
+              className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-amber/60"
             >
-              See the research
+              Download CV <LuDownload size={16} aria-hidden="true" />
             </a>
             <a
               href={profile.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-6 py-3.5 font-medium text-white transition-colors hover:border-sky-300 hover:text-sky-200"
+              className="inline-flex items-center gap-2 px-2 py-3 text-sm text-slate transition-colors hover:text-ink"
             >
-              <FaLinkedin size={18} className="text-sky-300" aria-hidden="true" />
-              LinkedIn
+              LinkedIn <LuArrowUpRight size={15} aria-hidden="true" />
             </a>
           </motion.div>
+          <div className="mt-11 flex flex-wrap gap-x-6 gap-y-3 border-t border-line pt-5 text-xs text-slate sm:text-sm">
+            <span className="inline-flex items-center gap-2"><LuBadgeCheck className="text-amber" size={15} aria-hidden="true" /> PEC Registered Engineer</span>
+            <span className="inline-flex items-center gap-2"><LuMapPin className="text-amber" size={15} aria-hidden="true" /> Abbottabad, Pakistan</span>
+          </div>
         </div>
-
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto w-64 sm:w-80"
+          initial={{ opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.2, duration: 0.7 }}
+          className="relative mx-auto w-full max-w-[28rem]"
+          aria-label="Abstract structural engineering drawing"
+          role="img"
         >
-          <div
-            aria-hidden="true"
-            className="absolute -inset-3 animate-spinSlow rounded-[1.6rem] bg-[conic-gradient(from_0deg,#38bdf8,transparent_40%,#3b82f6_60%,transparent)] opacity-60 blur-md"
-          />
-          <motion.div
-            animate={reduce ? {} : { y: [0, -10, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            whileHover={{ scale: 1.03, rotate: -1 }}
-            className="relative"
-          >
-            <img
-              src="/usama.jpg"
-              alt="Portrait of Usama Alam"
-              className="relative aspect-square w-full rounded-2xl border-4 border-white/90 object-cover object-top shadow-lift"
-            />
-          </motion.div>
-          <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-lg border border-line bg-card px-4 py-2.5 text-sm font-medium text-ink shadow-card">
-            <LuMapPin size={16} className="text-amber-deep" aria-hidden="true" />
-            Abbottabad, Pakistan
+          <div className="relative aspect-[0.92] overflow-hidden rounded-[1.75rem] border border-line bg-card/80 p-6 sm:p-8">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(194,239,133,0.10),transparent_44%)]" />
+            <div className="relative flex h-full flex-col justify-between">
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-slate">
+                <span>Field notes / 01</span>
+                <span>34°09′N 73°13′E</span>
+              </div>
+              <svg viewBox="0 0 360 330" fill="none" className="mx-auto w-full max-w-[22rem]" aria-hidden="true">
+                <path d="M56 263h248M80 263V91h200v172M80 120h200M80 178h200M80 220h200" stroke="currentColor" className="text-line" strokeWidth="1" />
+                <path d="M112 263V120h136v143M112 178h136M112 220h136M148 120v143M212 120v143" stroke="currentColor" className="text-amber" strokeWidth="1.5" />
+                <path d="M56 278h248M67 274v8M293 274v8M66 79h228M72 74v10M288 74v10" stroke="currentColor" className="text-slate/70" strokeWidth="1" />
+                <path d="M62 65 80 46l18 19M262 65l18-19 18 19M180 91V50m-6 7 6-7 6 7" stroke="currentColor" className="text-amber/70" strokeWidth="1" />
+                <circle cx="180" cy="178" r="115" stroke="currentColor" className="text-line/80" strokeDasharray="2 7" />
+                <circle cx="180" cy="178" r="4" fill="currentColor" className="text-amber" />
+              </svg>
+              <div className="flex items-end justify-between border-t border-line pt-4">
+                <div>
+                  <p className="font-display text-sm font-medium text-ink">Structure & site</p>
+                  <p className="mt-1 text-xs text-slate">Grounded in detail. Built to endure.</p>
+                </div>
+                <span className="font-mono text-xs text-amber">01 — 04</span>
+              </div>
+            </div>
           </div>
         </motion.div>
       </div>

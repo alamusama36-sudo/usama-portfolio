@@ -6,6 +6,7 @@ export const profile = {
   email: "alamusama36@gmail.com",
   phone: "+92 314 8041581",
   linkedin: "https://www.linkedin.com/in/engr-usama-alam-4b6393188/",
+  hobbies: ["Hiking", "Traveling"],
   about: [
     "I'm a civil engineering graduate from COMSATS University Islamabad, Abbottabad Campus, with trainee experience on live construction projects: site supervision, quantity surveying, BOQ preparation, cost estimation and quality control.",
     "My final year research on cementless plastic–sand paver blocks was presented at the 8th Conference on Sustainability in Civil Engineering (CSCE '26). I'm now preparing for a Master's in construction management or civil engineering, with a focus on project planning, cost control, BIM and infrastructure development.",
@@ -18,6 +19,17 @@ export const profile = {
 };
 
 export const experience = [
+  {
+    period: "Sep 2026 — Present",
+    role: "Intern Site Engineer",
+    org: "Ultra Engineering Services",
+    place: "Abbottabad",
+    points: [
+      "Support site supervision and coordinate daily construction activities with the project team.",
+      "Assist with quantity measurements, BOQ and cost-estimation tasks, and check completed work against approved drawings and specifications.",
+      "Help monitor materials, workmanship and site progress, escalating issues to the supervising engineer.",
+    ],
+  },
   {
     period: "Jan 2026 — Mar 2026",
     role: "Trainee Site Engineer",
@@ -46,6 +58,15 @@ export const experience = [
     points: [
       "Land surveying methods: levelling, traversing, contouring and total station operation.",
     ],
+  },
+];
+
+export const gallery = [
+  {
+    title: "CPSP Abbottabad",
+    category: "Building project",
+    image: "/cpsp-building.png",
+    description: "College of Physicians and Surgeons Pakistan · Abbottabad",
   },
 ];
 

@@ -6,7 +6,6 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Larger screens / zoomed-out browsers: scale everything up so the page fills the width */
 @media (min-width: 1700px) {
   html { font-size: 18px; }
 }
@@ -17,10 +16,19 @@ html {
 body {
   @apply bg-base text-ink font-body antialiased;
   background-image:
-    radial-gradient(1100px 600px at 88% -8%, rgba(56, 189, 248, 0.14), transparent 60%),
-    radial-gradient(900px 600px at -8% 38%, rgba(59, 130, 246, 0.10), transparent 60%),
-    radial-gradient(900px 600px at 100% 85%, rgba(56, 189, 248, 0.08), transparent 60%);
+    radial-gradient(1000px 600px at 80% -20%, rgba(194, 239, 133, 0.05), transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: auto, 72px 72px, 72px 72px;
   background-attachment: fixed;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(194, 239, 133, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(194, 239, 133, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -36,13 +44,13 @@ body {
 }
 
 ::selection {
-  background: #38bdf8;
-  color: #0a1220;
+  background: #c2ef85;
+  color: #0b100e;
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid #38bdf8;
+  outline: 2px solid #c2ef85;
   outline-offset: 3px;
   border-radius: 4px;
 }

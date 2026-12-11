@@ -12,8 +12,8 @@ export default function Experience() {
         <Reveal>
           <SectionHeading
             icon={LuBriefcase}
-            title="Site Experience"
-            kicker="Trainee roles on live construction projects: supervision, estimation and quality control"
+            title="Site experience"
+            kicker="From field training to live-project coordination, with a focus on sound execution."
           />
         </Reveal>
         <div className="space-y-5">

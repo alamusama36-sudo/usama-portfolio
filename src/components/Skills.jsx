@@ -67,17 +67,19 @@ function Logo({ item }) {
 const groups = [
   {
     title: "Design & Analysis",
+    caption: "Design software",
     items: [
       { brandIcon: SiAutocad, color: "#E51050", name: "AutoCAD" },
       { brandIcon: SiAutodeskrevit, color: "#186BFF", name: "Revit" },
       { tile: { bg: "#1F3A5F", text: "ETABS" }, name: "ETABS", logo: "/etabs.png", logoBg: true },
       { tile: { bg: "#2B6CB0", text: "SAP" }, name: "SAP2000", logo: "/sap2000.jpg", logoBg: true },
-      { tile: { bg: "#C74634", text: "P6" }, name: "Primavera P6", logo: "/primavera.png" },
     ],
   },
   {
     title: "Planning & Estimation",
+    caption: "Project delivery",
     items: [
+      { tile: { bg: "#C74634", text: "P6" }, name: "Primavera P6", logo: "/primavera.png" },
       { icon: LuRuler, name: "Quantity take-off" },
       { icon: LuClipboardList, name: "BOQ preparation" },
       { icon: LuTrendingUp, name: "Rate analysis" },
@@ -85,21 +87,19 @@ const groups = [
       { icon: LuNetwork, name: "WBS & resource planning" },
       { icon: LuListChecks, name: "Bar bending schedules" },
     ],
+    supporting: [
+      { tile: { bg: "#107C41", text: "X" }, name: "Excel", logo: "/excel.svg", logoBg: true },
+      { tile: { bg: "#185ABD", text: "W" }, name: "Word", logo: "/word.svg", logoBg: true },
+      { tile: { bg: "#C43E1C", text: "P" }, name: "PowerPoint", logo: "/powerpoint.svg", logoBg: true },
+    ],
   },
   {
     title: "Geotechnical & Field",
+    caption: "Ground & site",
     items: [
       { icon: LuLayers, name: "Geotechnical engineering" },
       { icon: LuBuilding2, name: "Foundation design" },
       { icon: LuSearchCheck, name: "Site investigation" },
-    ],
-  },
-  {
-    title: "Office",
-    items: [
-      { tile: { bg: "#107C41", text: "X" }, name: "Microsoft Excel", logo: "/excel.svg", logoBg: true },
-      { tile: { bg: "#185ABD", text: "W" }, name: "Microsoft Word", logo: "/word.svg", logoBg: true },
-      { tile: { bg: "#C43E1C", text: "P" }, name: "Microsoft PowerPoint", logo: "/powerpoint.svg", logoBg: true },
     ],
   },
 ];
@@ -115,24 +115,46 @@ export default function Skills() {
             kicker="The software and methods behind the drawings, schedules and estimates"
           />
         </Reveal>
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {groups.map((group, gi) => (
             <Reveal key={group.title} delay={gi * 0.08}>
-              <div className="h-full rounded-2xl border border-line bg-card p-6 shadow-card sm:p-7">
-                <h3 className="mb-5 font-display text-lg font-semibold text-ink">
-                  {group.title}
-                </h3>
-                <ul className="space-y-2.5">
+              <div className="h-full rounded-2xl border border-line bg-card p-5 shadow-card sm:p-6">
+                <div className="mb-4 flex items-center justify-between gap-3 border-b border-line pb-3">
+                  <h3 className="font-display text-lg font-semibold text-ink">{group.title}</h3>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-amber-deep">
+                    {group.caption}
+                  </span>
+                </div>
+                <ul className="grid grid-cols-2 gap-2">
                   {group.items.map((item) => (
                     <li
                       key={item.name}
-                      className="flex items-center gap-3 rounded-lg bg-base px-4 py-3 text-[15px] text-ink transition-colors hover:bg-amber-soft"
+                      className="flex min-h-14 items-center gap-2.5 rounded-xl border border-line/70 bg-base/70 px-2.5 py-2 text-sm leading-snug text-ink transition-colors hover:border-amber/30 hover:bg-amber-soft/60 sm:px-3"
                     >
                       <Logo item={item} />
-                      {item.name}
+                      <span>{item.name}</span>
                     </li>
                   ))}
                 </ul>
+                {group.supporting && (
+                  <div className="mt-4 border-t border-line pt-3">
+                    <div className="mb-2 flex items-center justify-between gap-2">
+                      <p className="text-xs font-medium text-slate">Microsoft 365</p>
+                      <p className="font-mono text-[10px] uppercase tracking-wider text-slate">Documentation</p>
+                    </div>
+                    <ul className="flex flex-wrap gap-2">
+                      {group.supporting.map((item) => (
+                        <li
+                          key={item.name}
+                          className="inline-flex items-center gap-2 rounded-lg border border-line/70 bg-base/70 py-1.5 pl-1.5 pr-2.5 text-xs font-medium text-ink"
+                        >
+                          <Logo item={item} />
+                          <span>{item.name}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             </Reveal>
           ))}

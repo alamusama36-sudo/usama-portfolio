@@ -1,8 +1,10 @@
 import { MotionConfig } from "framer-motion";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
+import About from "./components/About.jsx";
 import Experience from "./components/Experience.jsx";
 import Projects from "./components/Projects.jsx";
+import Gallery from "./components/Gallery.jsx";
 import Research from "./components/Research.jsx";
 import Skills from "./components/Skills.jsx";
 import Education from "./components/Education.jsx";
@@ -14,8 +16,10 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <About />
         <Experience />
         <Projects />
+        <Gallery />
         <Research />
         <Skills />
         <Education />

@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { LuHardHat } from "react-icons/lu";
 
 const links = [
+  { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
+  { href: "#gallery", label: "Gallery" },
   { href: "#research", label: "Research" },
   { href: "#skills", label: "Skills" },
   { href: "#education", label: "Education" },
@@ -23,17 +24,17 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/80 bg-base/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[88rem] items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
-        <a href="#top" className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber text-[#0A1220]">
-            <LuHardHat size={18} aria-hidden="true" />
+    <header className="sticky top-0 z-50 border-b border-line/80 bg-base/90 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-[88rem] items-center justify-between px-5 py-3.5 sm:px-8 lg:px-12">
+        <a href="#top" className="flex items-center gap-3">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-amber/50 font-display text-xs font-semibold tracking-wide text-amber">
+            UA
           </span>
-          <span className="font-display text-lg font-semibold tracking-tight text-ink">
-            Engr. Usama Alam
+          <span className="font-display text-sm font-semibold tracking-tight text-ink sm:text-base">
+            Usama Alam<span className="ml-1.5 font-normal text-slate">/ Civil Engineer</span>
           </span>
         </a>
-        <nav className="hidden items-center gap-7 text-[15px] font-medium text-slate md:flex">
+        <nav className="hidden items-center gap-5 text-xs font-medium text-slate lg:flex xl:gap-6 xl:text-sm">
           {links.map((l) => (
             <a key={l.href} href={l.href} className="transition-colors hover:text-ink">
               {l.label}
@@ -41,9 +42,9 @@ export default function Header() {
           ))}
           <a
             href="#contact"
-            className="rounded-lg bg-white px-5 py-2 text-sm font-medium text-[#0A1220] transition-colors hover:bg-sky-100"
+            className="rounded-full bg-amber px-4 py-2 text-xs font-semibold text-charcoal transition-colors hover:bg-white"
           >
-            Contact
+            Let’s talk
           </a>
         </nav>
         <button
@@ -51,7 +52,7 @@ export default function Header() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
-          className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-lg border border-line bg-card md:hidden"
+          className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-full border border-line bg-card lg:hidden"
         >
           <span
             className={`h-[2px] w-5 rounded bg-ink transition-transform ${open ? "translate-y-[7px] rotate-45" : ""}`}
@@ -69,7 +70,7 @@ export default function Header() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="overflow-hidden border-t border-line md:hidden"
+            className="overflow-hidden border-t border-line lg:hidden"
           >
             <ul className="flex flex-col px-5 py-3">
               {[...links, { href: "#contact", label: "Contact" }].map((l) => (
@@ -77,7 +78,7 @@ export default function Header() {
                   <a
                     href={l.href}
                     onClick={() => setOpen(false)}
-                    className="block py-3 font-display text-lg font-medium text-ink transition-colors hover:text-amber-deep"
+                    className="block py-3 font-display text-lg font-medium text-ink transition-colors hover:text-amber"
                   >
                     {l.label}
                   </a>
