@@ -60,7 +60,7 @@ export default function Hero() {
               href={profile.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-2 py-3 text-sm text-slate transition-colors hover:text-ink"
+              className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-amber/60"
             >
               LinkedIn <LuArrowUpRight size={15} aria-hidden="true" />
             </a>
