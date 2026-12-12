@@ -51,10 +51,10 @@ export default function Hero() {
             </a>
             <a
               href="/resume.pdf"
-              download="Usama_Alam_CV.pdf"
+              download="Usama_Alam_Resume.pdf"
               className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-amber/60"
             >
-              Download CV <LuDownload size={16} aria-hidden="true" />
+              Download Resume <LuDownload size={16} aria-hidden="true" />
             </a>
             <a
               href={profile.linkedin}
