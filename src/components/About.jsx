@@ -1,12 +1,7 @@
-import { LuArrowUpRight, LuCompass, LuMountain, LuUserRound } from "react-icons/lu";
+import { LuArrowUpRight, LuUserRound } from "react-icons/lu";
 import { profile } from "../data.js";
 import Reveal from "./Reveal.jsx";
 import SectionHeading from "./SheetHeading.jsx";
-
-const hobbyIcons = {
-  Hiking: LuMountain,
-  Traveling: LuCompass,
-};
 
 export default function About() {
   return (
@@ -61,27 +56,6 @@ export default function About() {
                 </Reveal>
               ))}
             </div>
-            <Reveal>
-              <div className="mt-8 border-t border-line pt-6">
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-slate">
-                  Away from the site
-                </p>
-                <ul className="mt-4 flex flex-wrap gap-3">
-                  {profile.hobbies.map((hobby) => {
-                    const Icon = hobbyIcons[hobby];
-                    return (
-                      <li
-                        key={hobby}
-                        className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-2 text-sm text-ink"
-                      >
-                        <Icon size={16} className="text-amber" aria-hidden="true" />
-                        {hobby}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            </Reveal>
           </div>
         </div>
       </div>

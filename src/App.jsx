@@ -8,6 +8,7 @@ import Gallery from "./components/Gallery.jsx";
 import Research from "./components/Research.jsx";
 import Skills from "./components/Skills.jsx";
 import Education from "./components/Education.jsx";
+import Interests from "./components/Interests.jsx";
 import Contact from "./components/Contact.jsx";
 
 export default function App() {
@@ -23,6 +24,7 @@ export default function App() {
         <Research />
         <Skills />
         <Education />
+        <Interests />
         <Contact />
       </main>
     </MotionConfig>
