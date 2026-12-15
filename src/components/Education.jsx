@@ -54,9 +54,20 @@ export default function Education() {
               <li key={c.name}>
                 <Reveal delay={i * 0.04}>
                   <div className="flex h-full flex-col rounded-2xl border border-line bg-card p-5 shadow-card transition-colors hover:border-amber/40">
-                    <p className="font-mono text-xs font-medium uppercase tracking-wide text-amber-deep">
-                      {c.year}
-                    </p>
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="font-mono text-xs font-medium uppercase tracking-wide text-amber-deep">
+                        {c.year}
+                      </p>
+                      <span
+                        className={`rounded-full border px-2 py-1 font-mono text-[10px] font-medium uppercase tracking-wide ${
+                          c.type === "Seminar"
+                            ? "border-amber/40 bg-amber-soft text-amber"
+                            : "border-line bg-canvas text-slate"
+                        }`}
+                      >
+                        {c.type}
+                      </span>
+                    </div>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-ink">{c.name}</p>
                     {c.url && (
                       <a

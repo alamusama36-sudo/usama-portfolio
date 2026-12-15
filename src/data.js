@@ -134,49 +134,65 @@ export const education = [
 
 export const certifications = [
   {
+    type: "Certification",
     year: "2026",
     name: "Generative AI Application Developer — UETIANS Lahore Endowment Foundation",
     url: "https://aspirepk.org/hub/certificate/688c96df-dc4e-4c1f-93ce-ffe0662d0a1d/",
   },
   {
+    type: "Certification",
     year: "2026",
     name: "Specialization in Health, Safety & Environmental (HSE) Engineering",
     credentialId: "RVBTOG0FDV1H",
     url: "https://www.coursera.org/account/accomplishments/specialization/RVBTOG0FDV1H",
   },
-  { year: "2026", name: "Environment and Sustainability Training Program" },
   {
+    type: "Seminar",
+    year: "2026",
+    name: "Environment and Sustainability Training Program",
+  },
+  {
+    type: "Certification",
     year: "May 2025",
     name: "Planning & Control with Oracle Primavera PPM Professional Specialization — Packt",
     credentialId: "MI8K7RGRWJ0F",
     url: "https://www.coursera.org/account/accomplishments/specialization/MI8K7RGRWJ0F",
   },
   {
+    type: "Certification",
     year: "Jan 2025",
     name: "Construction Project Management — Columbia University",
     credentialId: "LLA3S3DUK94A",
     url: "https://www.coursera.org/account/accomplishments/verify/LLA3S3DUK94A",
   },
   {
+    type: "Certification",
     year: "2025",
     name: "Specialization in Project Management — planning, agile, cost & schedule, risk, quality",
     credentialId: "JYI5O8OTRD00",
     url: "https://www.coursera.org/account/accomplishments/specialization/JYI5O8OTRD00",
   },
-  { year: "2025", name: "Design of Sewerage Network Using SewerGEMS" },
   {
+    type: "Seminar",
+    year: "2025",
+    name: "Design of Sewerage Network Using SewerGEMS",
+  },
+  {
+    type: "Certification",
     year: "Certified",
     name: "Precast Structural System",
     credentialId: "SNFPY8VWPMKV",
     url: "https://www.coursera.org/account/accomplishments/specialization/SNFPY8VWPMKV",
   },
   {
+    type: "Certification",
     year: "Certified",
     name: "AutoCAD for Beginners: Drafting Blueprints and Schematics",
     credentialId: "SL0RVFBNJA51",
     url: "https://www.coursera.org/account/accomplishments/verify/SL0RVFBNJA51",
   },
   {
+    type: "Certification",
     year: "Certified",
     name: "SketchUp: Modelling Simple 3D Objects",
     credentialId: "OZ3THQG195OV",
