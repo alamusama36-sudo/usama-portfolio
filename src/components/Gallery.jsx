@@ -1,21 +1,53 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { LuAperture, LuImagePlus, LuX } from "react-icons/lu";
-import { gallery } from "../data.js";
+import { LuAperture, LuExpand, LuX } from "react-icons/lu";
 import Reveal from "./Reveal.jsx";
 import SectionHeading from "./SheetHeading.jsx";
 
-function BuildingSketch() {
-  return (
-    <svg viewBox="0 0 640 360" className="h-full w-full" fill="none" aria-hidden="true">
-      <path d="M75 298h490M127 298V99h386v199M127 132h386M127 197h386M127 252h386" stroke="currentColor" className="text-line" strokeWidth="2" />
-      <path d="M173 298V132h294v166M173 197h294M173 252h294M246 132v166M394 132v166" stroke="currentColor" className="text-amber/80" strokeWidth="2" />
-      <path d="M95 83h450M105 75v16M535 75v16M100 318h438" stroke="currentColor" className="text-slate/60" strokeWidth="1.5" />
-      <path d="M320 99V44m-9 10 9-10 9 10" stroke="currentColor" className="text-amber" strokeWidth="2" />
-      <circle cx="320" cy="197" r="152" stroke="currentColor" className="text-line/80" strokeDasharray="4 10" />
-    </svg>
-  );
-}
+const photos = [
+  {
+    image: "/cpsp-building.png",
+    title: "CPSP Abbottabad",
+    category: "3D Render",
+    subtitle: "College of Physicians and Surgeons Pakistan · Abbottabad",
+    alt: "CPSP Abbottabad architectural front elevation render",
+  },
+  {
+    image: "/site-cpsp-front.jpg",
+    title: "CPSP front elevation",
+    category: "Site progress",
+    subtitle: "Upper-floor RC frame & parapet rebar",
+    alt: "CPSP Abbottabad front elevation under active upper-floor construction",
+  },
+  {
+    image: "/site-cpsp-interior.jpg",
+    title: "Brick masonry & slab",
+    category: "Site progress",
+    subtitle: "Interior walls, openings & testing cylinders",
+    alt: "Interior brick masonry walls, concrete slab, and testing cylinders on site",
+  },
+  {
+    image: "/site-cpsp-frame.jpg",
+    title: "RC frame & formwork",
+    category: "Site progress",
+    subtitle: "Staircase formwork & timber shoring",
+    alt: "Reinforced concrete frame, staircase formwork, and timber shoring at CPSP site",
+  },
+  {
+    image: "/building-exterior.png",
+    title: "Building exterior",
+    category: "3D Render",
+    subtitle: "Side perspective elevation render",
+    alt: "Exterior architectural rendering of a two-storey building",
+  },
+  {
+    image: "/building-interior.png",
+    title: "Interior hall",
+    category: "3D Render",
+    subtitle: "Ceiling grid & lighting layout",
+    alt: "Interior architectural rendering of a large hall",
+  },
+];
 
 export default function Gallery() {
   const [selected, setSelected] = useState(null);
@@ -36,97 +68,45 @@ export default function Gallery() {
           <SectionHeading
             icon={LuAperture}
             title="Projects & field notes"
-            kicker="A growing visual record of engineering work and places along the way."
+            kicker="A visual record of CPSP Abbottabad — from architectural renders to live site execution."
           />
         </Reveal>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {gallery.map((item, index) => (
-            <Reveal key={item.title} delay={index * 0.06} className="sm:col-span-2 lg:col-span-2">
-              <article className="group h-full overflow-hidden rounded-2xl border border-line bg-card">
-                <div className="relative aspect-[1.55] overflow-hidden bg-canvas">
-                  {item.image ? (
-                    <button
-                      type="button"
-                      onClick={() => setSelected({ src: item.image, title: item.title, alt: `${item.title} project` })}
-                      aria-label={`View ${item.title} full size`}
-                      className="block h-full w-full cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-amber"
-                    >
-                      <img
-                        src={item.image}
-                        alt={`${item.title} project`}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                        loading="lazy"
-                      />
-                    </button>
-                  ) : (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_50%_45%,rgba(194,239,133,0.08),transparent_58%)] p-6 text-slate">
-                      <BuildingSketch />
-                      <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas/90 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-slate">
-                        <LuImagePlus size={13} aria-hidden="true" />
-                        Add project photo
-                      </span>
-                    </div>
-                  )}
-                  <span className="pointer-events-none absolute left-4 top-4 rounded-full border border-white/15 bg-canvas/75 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-amber backdrop-blur">
-                    {item.category}
-                  </span>
-                </div>
-                <div className="flex items-start justify-between gap-4 p-5 sm:p-6">
-                  <div>
-                    <h3 className="font-display text-lg font-semibold text-ink">{item.title}</h3>
-                    <p className="mt-1 text-sm text-slate">{item.description}</p>
-                  </div>
-                  <span className="font-mono text-xs text-slate">0{index + 1}</span>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-          {[
-            {
-              image: "/site-cpsp-front.jpg",
-              title: "CPSP front elevation",
-              alt: "CPSP Abbottabad front elevation under active upper-floor construction",
-            },
-            {
-              image: "/site-cpsp-interior.jpg",
-              title: "Brick masonry & slab",
-              alt: "Interior brick masonry walls, concrete slab, and testing cylinders on site",
-            },
-            {
-              image: "/site-cpsp-frame.jpg",
-              title: "RC frame & formwork",
-              alt: "Reinforced concrete frame, staircase formwork, and timber shoring at CPSP site",
-            },
-            {
-              image: "/building-exterior.png",
-              title: "Building exterior",
-              alt: "Exterior architectural rendering of a two-storey building",
-            },
-            {
-              image: "/building-interior.png",
-              title: "Interior hall",
-              alt: "Interior architectural rendering of a large hall",
-            },
-          ].map((photo, index) => (
-            <Reveal key={photo.image} delay={0.15 + index * 0.05} className="min-w-0">
-              <figure className="overflow-hidden rounded-2xl border border-line bg-card">
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {photos.map((photo, index) => (
+            <Reveal key={photo.image} delay={index * 0.05}>
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card transition-colors hover:border-amber/40">
                 <button
                   type="button"
-                  onClick={() => setSelected({ src: photo.image, title: photo.title, alt: photo.alt })}
+                  onClick={() => setSelected(photo)}
                   aria-label={`View ${photo.title} full size`}
-                  className="block aspect-video w-full cursor-zoom-in bg-canvas p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber sm:p-3"
+                  className="relative aspect-[4/3] w-full cursor-zoom-in overflow-hidden bg-canvas focus:outline-none focus-visible:ring-2 focus-visible:ring-amber"
                 >
                   <img
                     src={photo.image}
                     alt={photo.alt}
-                    className="h-full w-full object-contain transition-transform duration-300 hover:scale-[1.02]"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     loading="lazy"
                   />
+                  <span className="pointer-events-none absolute left-3.5 top-3.5 rounded-full border border-white/15 bg-canvas/75 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-amber backdrop-blur">
+                    {photo.category}
+                  </span>
+                  <span className="pointer-events-none absolute bottom-3.5 right-3.5 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-canvas/70 text-white opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
+                    <LuExpand size={14} aria-hidden="true" />
+                  </span>
                 </button>
-                <figcaption className="border-t border-line px-4 py-3 font-display text-sm font-medium text-ink">
-                  {photo.title}
-                </figcaption>
-              </figure>
+                <div className="flex items-start justify-between gap-3 p-4 sm:p-5">
+                  <div className="min-w-0">
+                    <h3 className="font-display text-base font-semibold text-ink sm:text-lg">
+                      {photo.title}
+                    </h3>
+                    <p className="mt-0.5 text-sm text-slate">{photo.subtitle}</p>
+                  </div>
+                  <span className="shrink-0 font-mono text-xs text-slate">
+                    0{index + 1}
+                  </span>
+                </div>
+              </article>
             </Reveal>
           ))}
         </div>
@@ -162,12 +142,18 @@ export default function Gallery() {
               className="max-h-[90vh] max-w-5xl overflow-hidden rounded-2xl border border-line bg-card"
             >
               <img
-                src={selected.src}
+                src={selected.image}
                 alt={selected.alt}
-                className="max-h-[80vh] w-auto object-contain"
+                className="max-h-[78vh] w-auto object-contain"
               />
-              <figcaption className="border-t border-line px-5 py-3 text-center font-display text-sm font-medium text-ink">
-                {selected.title}
+              <figcaption className="flex items-center justify-between gap-4 border-t border-line px-5 py-3">
+                <div>
+                  <p className="font-display text-sm font-semibold text-ink">{selected.title}</p>
+                  <p className="text-xs text-slate">{selected.subtitle}</p>
+                </div>
+                <span className="shrink-0 rounded-full border border-amber/30 bg-amber-soft px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-amber">
+                  {selected.category}
+                </span>
               </figcaption>
             </motion.figure>
           </motion.div>
