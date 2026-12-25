@@ -1,12 +1,47 @@
-import { motion } from "framer-motion";
-import { LuFlaskConical, LuGauge, LuRecycle, LuLayers, LuBookOpen } from "react-icons/lu";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { LuFlaskConical, LuGauge, LuRecycle, LuLayers, LuBookOpen, LuExpand, LuX } from "react-icons/lu";
 import SectionHeading from "./SheetHeading.jsx";
 import Reveal from "./Reveal.jsx";
 import { research } from "../data.js";
 
 const statIcons = [LuGauge, LuRecycle, LuLayers];
 
+const labPhotos = [
+  {
+    image: "/research-hdpe-20.jpg",
+    title: "HDPE 20% / Sand 80%",
+    alt: "Cementless paver block cube specimens made with 20% HDPE and 80% sand",
+  },
+  {
+    image: "/research-hdpe-45.jpg",
+    title: "HDPE 45% / Sand 55%",
+    alt: "Cementless paver block cube specimens made with 45% HDPE and 55% sand",
+  },
+  {
+    image: "/research-weight.jpg",
+    title: "Mass measurement",
+    alt: "Paver block specimen being weighed on a digital lab balance (207.99 g)",
+  },
+  {
+    image: "/research-testing.jpg",
+    title: "Compressive testing",
+    alt: "Specimen under compressive strength testing in the laboratory machine",
+  },
+];
+
 export default function Research() {
+  const [selected, setSelected] = useState(null);
+
+  useEffect(() => {
+    if (!selected) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selected]);
+
   return (
     <section id="research" className="scroll-mt-24">
       <div className="mx-auto max-w-[88rem] px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
@@ -82,9 +117,87 @@ export default function Research() {
                 </div>
               </div>
             </div>
+
+            {/* Lab specimens & testing photo strip */}
+            <div className="relative border-t border-line bg-canvas/40 p-6 sm:p-8 lg:px-10">
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate">
+                  Lab specimens & testing
+                </p>
+                <span className="font-mono text-[11px] text-amber-deep">Click to zoom</span>
+              </div>
+              <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                {labPhotos.map((photo) => (
+                  <button
+                    key={photo.image}
+                    type="button"
+                    onClick={() => setSelected(photo)}
+                    aria-label={`View ${photo.title} full size`}
+                    className="group overflow-hidden rounded-xl border border-line bg-card text-left transition-colors hover:border-amber/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber"
+                  >
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-canvas">
+                      <img
+                        src={photo.image}
+                        alt={photo.alt}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                        loading="lazy"
+                      />
+                      <span className="pointer-events-none absolute bottom-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-canvas/70 text-white opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
+                        <LuExpand size={13} aria-hidden="true" />
+                      </span>
+                    </div>
+                    <p className="px-3 py-2.5 font-display text-xs font-medium text-ink sm:text-sm">
+                      {photo.title}
+                    </p>
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </Reveal>
       </div>
+
+      <AnimatePresence>
+        {selected && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setSelected(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm sm:p-8"
+            role="dialog"
+            aria-modal="true"
+            aria-label={selected.title}
+          >
+            <button
+              type="button"
+              onClick={() => setSelected(null)}
+              aria-label="Close image preview"
+              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-canvas/80 text-white transition-colors hover:border-amber hover:text-amber"
+            >
+              <LuX size={20} aria-hidden="true" />
+            </button>
+            <motion.figure
+              initial={{ scale: 0.96, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[90vh] max-w-4xl overflow-hidden rounded-2xl border border-line bg-card"
+            >
+              <img
+                src={selected.image}
+                alt={selected.alt}
+                className="max-h-[78vh] w-auto object-contain"
+              />
+              <figcaption className="border-t border-line px-5 py-3 text-center font-display text-sm font-semibold text-ink">
+                {selected.title}
+              </figcaption>
+            </motion.figure>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
