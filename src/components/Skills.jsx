@@ -73,8 +73,8 @@ const groups = [
       { brandIcon: SiAutodeskrevit, color: "#186BFF", name: "Revit" },
       { tile: { bg: "#1F3A5F", text: "ETABS" }, name: "ETABS", logo: "/etabs.png", logoBg: true },
       { tile: { bg: "#2B6CB0", text: "SAP" }, name: "SAP2000", logo: "/sap2000.jpg", logoBg: true },
-      { tile: { bg: "#005F9E", text: "SK" }, name: "SketchUp", logo: "/sketchup.svg", logoBg: true },
-      { tile: { bg: "#2C7A7B", text: "SG" }, name: "SewerGEMS" },
+      { tile: { bg: "#005F9E", text: "SK" }, name: "SketchUp", logo: "/sketchup.jpg", logoBg: true },
+      { tile: { bg: "#0A7336", text: "SG" }, name: "SewerGEMS", logo: "/sewergems.jpg" },
     ],
   },
   {
