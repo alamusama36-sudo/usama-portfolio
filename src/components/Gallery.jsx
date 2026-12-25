@@ -6,21 +6,21 @@ import SectionHeading from "./SheetHeading.jsx";
 
 const photos = [
   {
-    image: "/cpsp-building.png",
+    image: "/cpsp-building.webp",
     title: "CPSP Abbottabad",
     category: "3D Render",
     subtitle: "College of Physicians and Surgeons Pakistan · Abbottabad",
     alt: "CPSP Abbottabad architectural front elevation render",
   },
   {
-    image: "/building-exterior.png",
+    image: "/building-exterior.webp",
     title: "Building exterior",
     category: "3D Render",
     subtitle: "Side perspective elevation render",
     alt: "Exterior architectural rendering of a two-storey building",
   },
   {
-    image: "/building-interior.png",
+    image: "/building-interior.webp",
     title: "Interior hall",
     category: "3D Render",
     subtitle: "Ceiling grid & lighting layout",

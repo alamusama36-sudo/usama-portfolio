@@ -65,7 +65,7 @@ export const gallery = [
   {
     title: "CPSP Abbottabad",
     category: "Building project",
-    image: "/cpsp-building.png",
+    image: "/cpsp-building.webp",
     description: "College of Physicians and Surgeons Pakistan · Abbottabad",
   },
 ];

@@ -40,7 +40,7 @@ export default function About() {
                 className="relative overflow-hidden rounded-2xl border border-line bg-card shadow-card transition-colors duration-300 group-hover:border-amber/50"
               >
                 <img
-                  src="/usama.jpg"
+                  src="/usama.webp"
                   alt="Portrait of Usama Alam"
                   className="aspect-[4/5] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   loading="lazy"
