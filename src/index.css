@@ -2,6 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-canvas: 11 16 14;
+  --color-card: 18 25 22;
+  --color-ink: 242 244 238;
+  --color-slate: 156 168 161;
+  --color-line: 39 51 45;
+  --color-amber: 194 239 133;
+  --color-amber-soft: 32 44 35;
+  --color-amber-deep: 194 239 133;
+  --color-charcoal: 11 16 14;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 30px -18px rgba(0, 0, 0, 0.8);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.4), 0 24px 48px -18px rgba(0, 0, 0, 0.75);
+  --bg-glow: rgba(194, 239, 133, 0.05);
+  --bg-grid: rgba(255, 255, 255, 0.018);
+  --hero-grid: rgba(194, 239, 133, 0.055);
+}
+
+html.light {
+  --color-canvas: 245 247 244;
+  --color-card: 255 255 255;
+  --color-ink: 18 25 22;
+  --color-slate: 82 96 89;
+  --color-line: 214 224 218;
+  --color-amber: 63 115 32;
+  --color-amber-soft: 230 242 221;
+  --color-amber-deep: 53 98 26;
+  --color-charcoal: 255 255 255;
+  --shadow-card: 0 1px 3px rgba(18, 25, 22, 0.06), 0 10px 24px -16px rgba(18, 25, 22, 0.14);
+  --shadow-lift: 0 2px 6px rgba(18, 25, 22, 0.08), 0 20px 40px -18px rgba(18, 25, 22, 0.18);
+  --bg-glow: rgba(63, 115, 32, 0.07);
+  --bg-grid: rgba(18, 25, 22, 0.03);
+  --hero-grid: rgba(63, 115, 32, 0.07);
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -14,19 +48,19 @@ html {
 }
 
 body {
-  @apply bg-canvas text-ink font-body antialiased;
+  @apply bg-canvas text-ink font-body antialiased transition-colors duration-300;
   background-image:
-    radial-gradient(1000px 600px at 80% -20%, rgba(194, 239, 133, 0.05), transparent 60%),
-    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    radial-gradient(1000px 600px at 80% -20%, var(--bg-glow), transparent 60%),
+    linear-gradient(var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
   background-size: auto, 72px 72px, 72px 72px;
   background-attachment: fixed;
 }
 
 .hero-grid {
   background-image:
-    linear-gradient(rgba(194, 239, 133, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(194, 239, 133, 0.055) 1px, transparent 1px);
+    linear-gradient(var(--hero-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: linear-gradient(to bottom, black, transparent 90%);
 }
@@ -44,13 +78,13 @@ body {
 }
 
 ::selection {
-  background: #c2ef85;
-  color: #0b100e;
+  background: rgb(var(--color-amber));
+  color: rgb(var(--color-charcoal));
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid #c2ef85;
+  outline: 2px solid rgb(var(--color-amber));
   outline-offset: 3px;
   border-radius: 4px;
 }

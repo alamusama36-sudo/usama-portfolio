@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { LuMoon, LuSun } from "react-icons/lu";
 
 const links = [
   { href: "#about", label: "About" },
@@ -15,6 +16,22 @@ const links = [
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  const [light, setLight] = useState(() => {
+    try {
+      return localStorage.getItem("theme") === "light";
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("light", light);
+    try {
+      localStorage.setItem("theme", light ? "light" : "dark");
+    } catch {
+      // ignore storage errors
+    }
+  }, [light]);
 
   useEffect(() => {
     if (!open) return;
@@ -66,28 +83,47 @@ export default function Header() {
               {l.label}
             </a>
           ))}
+          <button
+            type="button"
+            onClick={() => setLight((v) => !v)}
+            aria-label={light ? "Switch to dark mode" : "Switch to light mode"}
+            title={light ? "Switch to dark mode" : "Switch to light mode"}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-card text-ink transition-colors hover:border-amber/60 hover:text-amber"
+          >
+            {light ? <LuMoon size={16} aria-hidden="true" /> : <LuSun size={16} aria-hidden="true" />}
+          </button>
           <a
             href="#contact"
-            className="rounded-full bg-amber px-4 py-2 text-xs font-semibold text-charcoal transition-colors hover:bg-white"
+            className="rounded-full bg-amber px-4 py-2 text-xs font-semibold text-charcoal transition-colors hover:bg-ink hover:text-canvas"
           >
             Let’s talk
           </a>
         </nav>
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-label={open ? "Close menu" : "Open menu"}
-          className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-full border border-line bg-card lg:hidden"
-        >
-          <span
-            className={`h-[2px] w-5 rounded bg-ink transition-transform ${open ? "translate-y-[7px] rotate-45" : ""}`}
-          />
-          <span className={`h-[2px] w-5 rounded bg-ink transition-opacity ${open ? "opacity-0" : ""}`} />
-          <span
-            className={`h-[2px] w-5 rounded bg-ink transition-transform ${open ? "-translate-y-[7px] -rotate-45" : ""}`}
-          />
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <button
+            type="button"
+            onClick={() => setLight((v) => !v)}
+            aria-label={light ? "Switch to dark mode" : "Switch to light mode"}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card text-ink transition-colors hover:border-amber/60 hover:text-amber"
+          >
+            {light ? <LuMoon size={17} aria-hidden="true" /> : <LuSun size={17} aria-hidden="true" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-full border border-line bg-card"
+          >
+            <span
+              className={`h-[2px] w-5 rounded bg-ink transition-transform ${open ? "translate-y-[7px] rotate-45" : ""}`}
+            />
+            <span className={`h-[2px] w-5 rounded bg-ink transition-opacity ${open ? "opacity-0" : ""}`} />
+            <span
+              className={`h-[2px] w-5 rounded bg-ink transition-transform ${open ? "-translate-y-[7px] -rotate-45" : ""}`}
+            />
+          </button>
+        </div>
       </div>
       <AnimatePresence>
         {open && (
