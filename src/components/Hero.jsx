@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { LuArrowDown, LuArrowUpRight, LuBadgeCheck, LuDownload, LuMapPin } from "react-icons/lu";
+import { FaLinkedin } from "react-icons/fa";
 import { profile } from "../data.js";
 
 export default function Hero() {
@@ -42,26 +43,49 @@ export default function Hero() {
             transition={{ delay: 0.24, duration: 0.5 }}
             className="mt-9 flex flex-wrap items-center gap-3"
           >
-            <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-amber px-5 py-3 text-sm font-semibold text-charcoal transition-colors hover:bg-white">
-              Explore my work <LuArrowUpRight size={16} aria-hidden="true" />
-            </a>
-            <a href="#about" className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-amber/60">
-              More about me <LuArrowDown size={16} aria-hidden="true" />
+            <a
+              href="#projects"
+              className="group inline-flex items-center gap-2 rounded-full bg-amber px-6 py-3 text-sm font-semibold text-charcoal shadow-[0_8px_24px_-8px_rgba(194,239,133,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_10px_28px_-8px_rgba(255,255,255,0.35)]"
+            >
+              Explore my work
+              <LuArrowUpRight
+                size={16}
+                className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </a>
             <a
               href="/resume.pdf"
               download="Usama Alam CV.pdf"
-              className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-amber/60"
+              className="group inline-flex items-center gap-2 rounded-full border border-line bg-card/90 px-5 py-3 text-sm font-medium text-ink shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-amber/60 hover:text-amber"
             >
-              Download Resume <LuDownload size={16} aria-hidden="true" />
+              <LuDownload
+                size={16}
+                className="transition-transform duration-200 group-hover:translate-y-0.5"
+                aria-hidden="true"
+              />
+              Download Resume
             </a>
+            <span className="mx-1 hidden h-6 w-px bg-line sm:inline-block" aria-hidden="true" />
             <a
               href={profile.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-amber/60"
+              className="group inline-flex items-center gap-2 rounded-full border border-line/80 bg-transparent px-4 py-3 text-sm font-medium text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0A66C2]/70 hover:bg-[#0A66C2]/10 hover:text-white"
             >
-              LinkedIn <LuArrowUpRight size={15} aria-hidden="true" />
+              <FaLinkedin size={16} className="text-[#0A66C2]" aria-hidden="true" />
+              LinkedIn
+            </a>
+            <a
+              href="#about"
+              className="group inline-flex items-center gap-1.5 px-3 py-3 text-sm font-medium text-slate transition-colors duration-200 hover:text-amber"
+            >
+              More about me
+              <LuArrowDown
+                size={15}
+                className="transition-transform duration-200 group-hover:translate-y-0.5"
+                aria-hidden="true"
+              />
             </a>
           </motion.div>
           <div className="mt-11 flex flex-wrap gap-x-6 gap-y-3 border-t border-line pt-5 text-xs text-slate sm:text-sm">
