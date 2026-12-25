@@ -36,7 +36,7 @@ export default function Contact() {
       <div className="mx-auto max-w-[88rem] px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
         <Reveal>
           <div className="relative overflow-hidden rounded-2xl border border-line bg-card px-6 py-14 text-center sm:px-10 sm:py-20">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(194,239,133,0.12),transparent_55%)]" aria-hidden="true" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,var(--bg-glow),transparent_55%)]" aria-hidden="true" />
             <div className="relative">
               <h2 className="font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
                 Let's build something
@@ -49,7 +49,7 @@ export default function Contact() {
               <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
                 <a
                   href={`mailto:${profile.email}`}
-                  className="inline-flex items-center gap-2.5 rounded-full bg-amber px-7 py-4 font-medium text-charcoal transition-colors hover:bg-white sm:px-9"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-amber px-7 py-4 font-medium text-charcoal transition-colors hover:bg-ink hover:text-canvas sm:px-9"
                 >
                   <LuMail size={18} aria-hidden="true" />
                   <span className="break-all">{profile.email}</span>

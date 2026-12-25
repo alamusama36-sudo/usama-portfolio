@@ -149,7 +149,7 @@ export default function Hero() {
           >
             <a
               href="#projects"
-              className="group inline-flex items-center gap-2 rounded-full bg-amber px-6 py-3 text-sm font-semibold text-charcoal shadow-[0_8px_24px_-8px_rgba(194,239,133,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_10px_28px_-8px_rgba(255,255,255,0.35)]"
+              className="group inline-flex items-center gap-2 rounded-full bg-amber px-6 py-3 text-sm font-semibold text-charcoal shadow-[0_8px_24px_-8px_rgba(194,239,133,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink hover:text-canvas"
             >
               Explore my work
               <LuArrowUpRight
@@ -175,7 +175,7 @@ export default function Hero() {
               href={profile.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full border border-line/80 bg-transparent px-4 py-3 text-sm font-medium text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0A66C2]/70 hover:bg-[#0A66C2]/10 hover:text-white"
+              className="group inline-flex items-center gap-2 rounded-full border border-line/80 bg-transparent px-4 py-3 text-sm font-medium text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0A66C2]/70 hover:bg-[#0A66C2]/10 hover:text-[#0A66C2]"
             >
               <FaLinkedin size={16} className="text-[#0A66C2]" aria-hidden="true" />
               LinkedIn
@@ -211,7 +211,7 @@ export default function Hero() {
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-2 -right-2 font-mono text-xs text-amber/60 transition-opacity group-hover:text-amber">+</span>
 
           <div className="relative aspect-[0.92] overflow-hidden rounded-[1.75rem] border border-line bg-card/80 p-6 transition-colors duration-300 group-hover:border-amber/40 sm:p-8">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(194,239,133,0.12),transparent_46%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,var(--bg-glow),transparent_48%)]" />
             <div className="relative flex h-full flex-col justify-between">
               <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-slate">
                 <span className="inline-flex items-center gap-2">
