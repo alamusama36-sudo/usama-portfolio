@@ -13,6 +13,20 @@ const photos = [
     alt: "CPSP Abbottabad architectural front elevation render",
   },
   {
+    image: "/building-exterior.png",
+    title: "Building exterior",
+    category: "3D Render",
+    subtitle: "Side perspective elevation render",
+    alt: "Exterior architectural rendering of a two-storey building",
+  },
+  {
+    image: "/building-interior.png",
+    title: "Interior hall",
+    category: "3D Render",
+    subtitle: "Ceiling grid & lighting layout",
+    alt: "Interior architectural rendering of a large hall",
+  },
+  {
     image: "/site-cpsp-front.jpg",
     title: "CPSP front elevation",
     category: "Site progress",
@@ -32,20 +46,6 @@ const photos = [
     category: "Site progress",
     subtitle: "Staircase formwork & timber shoring",
     alt: "Reinforced concrete frame, staircase formwork, and timber shoring at CPSP site",
-  },
-  {
-    image: "/building-exterior.png",
-    title: "Building exterior",
-    category: "3D Render",
-    subtitle: "Side perspective elevation render",
-    alt: "Exterior architectural rendering of a two-storey building",
-  },
-  {
-    image: "/building-interior.png",
-    title: "Interior hall",
-    category: "3D Render",
-    subtitle: "Ceiling grid & lighting layout",
-    alt: "Interior architectural rendering of a large hall",
   },
 ];
 
