@@ -1,10 +1,36 @@
-import { LuMail, LuPhone, LuMapPin, LuBadgeCheck } from "react-icons/lu";
+import { useState } from "react";
+import { LuMail, LuPhone, LuMapPin, LuBadgeCheck, LuCopy, LuCheck, LuSend } from "react-icons/lu";
 import { FaLinkedin } from "react-icons/fa";
 import Reveal from "./Reveal.jsx";
 import { profile } from "../data.js";
 
 export default function Contact() {
   const year = new Date().getFullYear();
+  const [copied, setCopied] = useState(false);
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable; ignore silently
+    }
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(
+      `Portfolio Inquiry from ${form.name || "Visitor"}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
+    );
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    setForm({ name: "", email: "", message: "" });
+  };
+
   return (
     <section id="contact" className="scroll-mt-24">
       <div className="mx-auto max-w-[88rem] px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
@@ -20,13 +46,73 @@ export default function Contact() {
                 research collaboration in construction management and sustainable
                 materials.
               </p>
-              <a
-                href={`mailto:${profile.email}`}
-                className="mt-9 inline-flex items-center gap-2.5 rounded-full bg-amber px-7 py-4 font-medium text-charcoal transition-colors hover:bg-white sm:px-9"
+              <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-flex items-center gap-2.5 rounded-full bg-amber px-7 py-4 font-medium text-charcoal transition-colors hover:bg-white sm:px-9"
+                >
+                  <LuMail size={18} aria-hidden="true" />
+                  <span className="break-all">{profile.email}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  aria-label="Copy email address"
+                  className="inline-flex items-center gap-2 rounded-full border border-line bg-canvas/70 px-5 py-4 text-sm font-medium text-ink transition-colors hover:border-amber/60 hover:text-amber"
+                >
+                  {copied ? (
+                    <>
+                      <LuCheck size={16} className="text-amber" aria-hidden="true" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <LuCopy size={16} aria-hidden="true" />
+                      Copy
+                    </>
+                  )}
+                </button>
+              </div>
+              <form
+                onSubmit={handleSubmit}
+                className="mx-auto mt-10 max-w-xl space-y-3 text-left"
               >
-                <LuMail size={18} aria-hidden="true" />
-                <span className="break-all">{profile.email}</span>
-              </a>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <input
+                    type="text"
+                    required
+                    placeholder="Your name"
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    className="w-full rounded-xl border border-line bg-canvas/80 px-4 py-3 text-sm text-ink placeholder:text-slate focus:border-amber focus:outline-none"
+                  />
+                  <input
+                    type="email"
+                    required
+                    placeholder="Your email"
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    className="w-full rounded-xl border border-line bg-canvas/80 px-4 py-3 text-sm text-ink placeholder:text-slate focus:border-amber focus:outline-none"
+                  />
+                </div>
+                <textarea
+                  required
+                  rows={3}
+                  placeholder="Your message..."
+                  value={form.message}
+                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                  className="w-full resize-none rounded-xl border border-line bg-canvas/80 px-4 py-3 text-sm text-ink placeholder:text-slate focus:border-amber focus:outline-none"
+                />
+                <div className="text-center">
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-2 rounded-full border border-amber/60 bg-amber-soft px-6 py-2.5 text-sm font-medium text-amber transition-colors hover:bg-amber hover:text-charcoal"
+                  >
+                    <LuSend size={15} aria-hidden="true" />
+                    Send message
+                  </button>
+                </div>
+              </form>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-slate">
                 <a
                   href={`tel:${profile.phone.replace(/\s+/g, "")}`}

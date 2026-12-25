@@ -10,6 +10,7 @@ import Skills from "./components/Skills.jsx";
 import Education from "./components/Education.jsx";
 import Interests from "./components/Interests.jsx";
 import Contact from "./components/Contact.jsx";
+import BackToTop from "./components/BackToTop.jsx";
 
 export default function App() {
   return (
@@ -27,6 +28,7 @@ export default function App() {
         <Interests />
         <Contact />
       </main>
+      <BackToTop />
     </MotionConfig>
   );
 }

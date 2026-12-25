@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { LuArrowDown, LuArrowUpRight, LuBadgeCheck, LuDownload, LuMapPin } from "react-icons/lu";
-import { FaLinkedin } from "react-icons/fa";
 import { profile } from "../data.js";
 
 export default function Hero() {

@@ -1,11 +1,19 @@
+import { useState } from "react";
 import { LuGraduationCap, LuSchool, LuLandmark, LuAward, LuArrowUpRight } from "react-icons/lu";
 import SectionHeading from "./SheetHeading.jsx";
 import Reveal from "./Reveal.jsx";
 import { education, certifications } from "../data.js";
 
 const eduIcons = [LuGraduationCap, LuSchool, LuLandmark];
+const filters = ["All", "Certification", "Seminar"];
 
 export default function Education() {
+  const [filter, setFilter] = useState("All");
+  const filtered =
+    filter === "All"
+      ? certifications
+      : certifications.filter((c) => c.type === filter);
+
   return (
     <section id="education" className="scroll-mt-24">
       <div className="mx-auto max-w-[88rem] px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
@@ -41,16 +49,36 @@ export default function Education() {
           })}
         </div>
         <div className="mt-12">
-          <div className="mb-5 flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-soft text-amber">
-              <LuAward size={18} aria-hidden="true" />
-            </span>
-            <h3 className="font-display text-xl font-semibold text-ink">
-              Certifications & Seminars
-            </h3>
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-soft text-amber">
+                <LuAward size={18} aria-hidden="true" />
+              </span>
+              <h3 className="font-display text-xl font-semibold text-ink">
+                Certifications & Seminars
+              </h3>
+            </div>
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter credentials">
+              {filters.map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  role="tab"
+                  aria-selected={filter === f}
+                  onClick={() => setFilter(f)}
+                  className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                    filter === f
+                      ? "border-amber bg-amber text-charcoal"
+                      : "border-line bg-card text-slate hover:border-amber/50 hover:text-ink"
+                  }`}
+                >
+                  {f === "All" ? `All (${certifications.length})` : `${f}s`}
+                </button>
+              ))}
+            </div>
           </div>
           <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {certifications.map((c, i) => (
+            {filtered.map((c, i) => (
               <li key={c.name}>
                 <Reveal delay={i * 0.04}>
                   <div className="flex h-full flex-col rounded-2xl border border-line bg-card p-5 shadow-card transition-colors hover:border-amber/40">

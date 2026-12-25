@@ -14,6 +14,7 @@ const links = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
 
   useEffect(() => {
     if (!open) return;
@@ -23,6 +24,26 @@ export default function Header() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
+
+  useEffect(() => {
+    const sections = links
+      .map((l) => document.querySelector(l.href))
+      .filter(Boolean);
+    if (!sections.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]) {
+          setActive(`#${visible[0].target.id}`);
+        }
+      },
+      { rootMargin: "-25% 0px -60% 0px", threshold: [0.1, 0.4, 0.7] }
+    );
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/80 bg-canvas/90 backdrop-blur-xl">
@@ -37,7 +58,11 @@ export default function Header() {
         </a>
         <nav className="hidden items-center gap-5 text-xs font-medium text-slate lg:flex xl:gap-6 xl:text-sm">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="transition-colors hover:text-ink">
+            <a
+              key={l.href}
+              href={l.href}
+              className={`transition-colors hover:text-ink ${active === l.href ? "text-amber" : ""}`}
+            >
               {l.label}
             </a>
           ))}
