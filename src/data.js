@@ -21,7 +21,7 @@ export const profile = {
 export const experience = [
   {
     period: "Sep 2026 — Present",
-    role: "Intern Site Engineer",
+    role: "Site Engineer",
     org: "Ultra Engineering Services",
     place: "Abbottabad",
     points: [
