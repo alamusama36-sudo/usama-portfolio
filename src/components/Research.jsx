@@ -9,22 +9,22 @@ const statIcons = [LuGauge, LuRecycle, LuLayers];
 
 const labPhotos = [
   {
-    image: "/research-hdpe-20.jpg",
+    image: "/research-hdpe-20.webp",
     title: "HDPE 20% / Sand 80%",
     alt: "Cementless paver block cube specimens made with 20% HDPE and 80% sand",
   },
   {
-    image: "/research-hdpe-45.jpg",
+    image: "/research-hdpe-45.webp",
     title: "HDPE 45% / Sand 55%",
     alt: "Cementless paver block cube specimens made with 45% HDPE and 55% sand",
   },
   {
-    image: "/research-weight.jpg",
+    image: "/research-weight.webp",
     title: "Mass measurement",
     alt: "Paver block specimen being weighed on a digital lab balance (207.99 g)",
   },
   {
-    image: "/research-testing.jpg",
+    image: "/research-testing.webp",
     title: "Compressive testing",
     alt: "Specimen under compressive strength testing in the laboratory machine",
   },
