@@ -1,7 +1,14 @@
-import { LuArrowUpRight, LuUserRound } from "react-icons/lu";
+import { motion } from "framer-motion";
+import { LuArrowUpRight, LuBadgeCheck, LuBookOpen, LuGraduationCap, LuUserRound } from "react-icons/lu";
 import { profile } from "../data.js";
 import Reveal from "./Reveal.jsx";
 import SectionHeading from "./SheetHeading.jsx";
+
+const highlights = [
+  { icon: LuGraduationCap, value: "BSc Civil", label: "COMSATS Islamabad" },
+  { icon: LuBadgeCheck, value: "PEC", label: "Registered Engineer" },
+  { icon: LuBookOpen, value: "CSCE '26", label: "Conference Paper" },
+];
 
 export default function About() {
   return (
@@ -14,32 +21,57 @@ export default function About() {
             kicker="A practical, detail-minded approach to civil engineering."
           />
         </Reveal>
-        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+        <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <Reveal>
-            <figure className="relative mx-auto max-w-sm overflow-hidden rounded-2xl border border-line bg-card">
-              <img
-                src="/usama.jpg"
-                alt="Portrait of Usama Alam"
-                className="aspect-[4/5] w-full object-cover object-top"
-                loading="lazy"
+            <div className="group relative mx-auto max-w-sm">
+              {/* Blueprint offset accent frame */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-3 -right-3 inset-0 translate-x-0 translate-y-0 rounded-2xl border border-amber/35 transition-transform duration-500 ease-out group-hover:translate-x-1.5 group-hover:translate-y-1.5"
               />
-              <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/80 via-black/35 to-transparent px-5 pb-5 pt-16">
-                <span>
-                  <span className="block font-display text-lg font-semibold text-white">Usama Alam</span>
-                  <span className="mt-1 block text-sm text-white/70">Civil Engineer · PEC Registered</span>
-                </span>
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="View Usama Alam on LinkedIn"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:bg-white hover:text-charcoal"
-                >
-                  <LuArrowUpRight size={18} aria-hidden="true" />
-                </a>
-              </figcaption>
-            </figure>
+              {/* Soft ambient glow on hover */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-2 rounded-3xl bg-amber/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+              />
+              <motion.figure
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
+                className="relative overflow-hidden rounded-2xl border border-line bg-card shadow-card transition-colors duration-300 group-hover:border-amber/50"
+              >
+                <img
+                  src="/usama.jpg"
+                  alt="Portrait of Usama Alam"
+                  className="aspect-[4/5] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  loading="lazy"
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/85 via-black/40 to-transparent px-5 pb-5 pt-20">
+                  <span>
+                    <span className="block font-display text-lg font-semibold text-white">
+                      Usama Alam
+                    </span>
+                    <span className="mt-0.5 block text-sm text-white/75">
+                      Civil Engineer · PEC Registered
+                    </span>
+                  </span>
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="View Usama Alam on LinkedIn"
+                    className="group/btn flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-black/30 text-white backdrop-blur transition-all duration-200 hover:border-amber hover:bg-amber hover:text-charcoal"
+                  >
+                    <LuArrowUpRight
+                      size={18}
+                      className="transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </figcaption>
+              </motion.figure>
+            </div>
           </Reveal>
+
           <div className="flex flex-col justify-center">
             <Reveal>
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-amber">
@@ -56,6 +88,32 @@ export default function About() {
                 </Reveal>
               ))}
             </div>
+
+            <Reveal delay={0.12}>
+              <div className="mt-8 grid gap-3 sm:grid-cols-3">
+                {highlights.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.value}
+                      className="flex items-center gap-3 rounded-xl border border-line bg-card/80 p-3.5 transition-colors hover:border-amber/40"
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-soft text-amber-deep">
+                        <Icon size={18} aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-display text-sm font-semibold text-ink">
+                          {item.value}
+                        </p>
+                        <p className="truncate text-xs text-slate">
+                          {item.label}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </Reveal>
           </div>
         </div>
       </div>
