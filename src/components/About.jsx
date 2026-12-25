@@ -35,10 +35,15 @@ export default function About() {
                 className="pointer-events-none absolute -inset-2 rounded-3xl bg-amber/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
               />
               <motion.figure
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.35, ease: "easeOut" }}
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                whileHover={{ y: -8 }}
                 className="relative overflow-hidden rounded-2xl border border-line bg-card shadow-card transition-colors duration-300 group-hover:border-amber/50"
               >
+                <span className="pointer-events-none absolute left-3.5 top-3.5 z-10 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/45 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white backdrop-blur-md">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#C2EF85]" aria-hidden="true" />
+                  Abbottabad, PK
+                </span>
                 <img
                   src="/usama.webp"
                   alt="Portrait of Usama Alam"
