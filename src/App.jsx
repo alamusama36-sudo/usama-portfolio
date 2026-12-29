@@ -12,13 +12,15 @@ import Interests from "./components/Interests.jsx";
 import Contact from "./components/Contact.jsx";
 import BackToTop from "./components/BackToTop.jsx";
 import SideRails from "./components/SideRails.jsx";
+import CursorGlow from "./components/CursorGlow.jsx";
 
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
+      <CursorGlow />
       <Header />
       <SideRails />
-      <main>
+      <main className="relative z-10">
         <Hero />
         <About />
         <Experience />
