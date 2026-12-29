@@ -27,7 +27,7 @@ export default function Education() {
 
   return (
     <section id="education" className="scroll-mt-24">
-      <div className="mx-auto max-w-[88rem] px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
+      <div className="mx-auto max-w-[88rem] px-5 pb-8 pt-14 sm:px-8 sm:pb-10 sm:pt-20 lg:px-12">
         <Reveal>
           <SectionHeading
             icon={LuGraduationCap}

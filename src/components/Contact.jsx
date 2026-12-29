@@ -33,7 +33,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="scroll-mt-24">
-      <div className="mx-auto max-w-[88rem] px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
+      <div className="mx-auto max-w-[88rem] px-5 pb-14 pt-6 sm:px-8 sm:pb-16 sm:pt-8 lg:px-12">
         <Reveal>
           <div className="relative overflow-hidden rounded-2xl border border-line bg-card px-6 py-14 text-center sm:px-10 sm:py-20">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,var(--bg-glow),transparent_55%)]" aria-hidden="true" />
