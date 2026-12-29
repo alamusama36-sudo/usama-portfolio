@@ -6,17 +6,17 @@
   --color-canvas: 11 16 14;
   --color-card: 18 25 22;
   --color-ink: 242 244 238;
-  --color-slate: 156 168 161;
+  --color-slate: 178 189 183;
   --color-line: 39 51 45;
-  --color-amber: 194 239 133;
+  --color-amber: 183 229 120;
   --color-amber-soft: 32 44 35;
-  --color-amber-deep: 194 239 133;
+  --color-amber-deep: 183 229 120;
   --color-charcoal: 11 16 14;
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 30px -18px rgba(0, 0, 0, 0.8);
   --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.4), 0 24px 48px -18px rgba(0, 0, 0, 0.75);
-  --bg-glow: rgba(194, 239, 133, 0.05);
+  --bg-glow: rgba(183, 229, 120, 0.05);
   --bg-grid: rgba(255, 255, 255, 0.018);
-  --hero-grid: rgba(194, 239, 133, 0.055);
+  --hero-grid: rgba(183, 229, 120, 0.055);
 }
 
 html.light {
