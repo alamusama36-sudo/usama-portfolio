@@ -48,7 +48,7 @@ html {
 }
 
 body {
-  @apply bg-canvas text-ink font-body antialiased transition-colors duration-300;
+  @apply bg-canvas text-ink font-body antialiased;
   background-image:
     radial-gradient(1000px 600px at 80% -20%, var(--bg-glow), transparent 60%),
     linear-gradient(var(--bg-grid) 1px, transparent 1px),
@@ -63,6 +63,12 @@ body {
     linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

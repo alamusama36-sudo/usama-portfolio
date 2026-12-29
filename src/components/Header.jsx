@@ -31,12 +31,20 @@ export default function Header() {
   });
 
   useEffect(() => {
-    document.documentElement.classList.toggle("light", light);
+    const root = document.documentElement;
+    root.classList.add("theme-switching");
+    root.classList.toggle("light", light);
+    const id = requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        root.classList.remove("theme-switching");
+      });
+    });
     try {
       localStorage.setItem("theme", light ? "light" : "dark");
     } catch {
       // ignore storage errors
     }
+    return () => cancelAnimationFrame(id);
   }, [light]);
 
   useEffect(() => {
