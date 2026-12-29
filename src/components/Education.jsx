@@ -1,18 +1,29 @@
 import { useState } from "react";
-import { LuGraduationCap, LuSchool, LuLandmark, LuAward, LuArrowUpRight } from "react-icons/lu";
+import { LuGraduationCap, LuSchool, LuLandmark, LuAward, LuArrowUpRight, LuChevronDown, LuChevronUp } from "react-icons/lu";
 import SectionHeading from "./SheetHeading.jsx";
 import Reveal from "./Reveal.jsx";
 import { education, certifications } from "../data.js";
 
 const eduIcons = [LuGraduationCap, LuSchool, LuLandmark];
 const filters = ["All", "Certification", "Seminar"];
+const INITIAL_VISIBLE = 3;
 
 export default function Education() {
   const [filter, setFilter] = useState("All");
+  const [showAll, setShowAll] = useState(false);
+
   const filtered =
     filter === "All"
       ? certifications
       : certifications.filter((c) => c.type === filter);
+
+  const hasMore = filtered.length > INITIAL_VISIBLE;
+  const visibleItems = showAll ? filtered : filtered.slice(0, INITIAL_VISIBLE);
+
+  const handleFilterChange = (next) => {
+    setFilter(next);
+    setShowAll(false);
+  };
 
   return (
     <section id="education" className="scroll-mt-24">
@@ -65,7 +76,7 @@ export default function Education() {
                   type="button"
                   role="tab"
                   aria-selected={filter === f}
-                  onClick={() => setFilter(f)}
+                  onClick={() => handleFilterChange(f)}
                   className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                     filter === f
                       ? "border-amber bg-amber text-charcoal"
@@ -78,9 +89,9 @@ export default function Education() {
             </div>
           </div>
           <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {filtered.map((c, i) => (
+            {visibleItems.map((c, i) => (
               <li key={c.name}>
-                <Reveal delay={i * 0.04}>
+                <Reveal delay={Math.min(i, 5) * 0.04}>
                   <div className="flex h-full flex-col rounded-2xl border border-line bg-card p-5 shadow-card transition-colors hover:border-amber/40">
                     <div className="flex items-center justify-between gap-3">
                       <p className="font-mono text-xs font-medium uppercase tracking-wide text-amber-deep">
@@ -113,6 +124,28 @@ export default function Education() {
               </li>
             ))}
           </ul>
+
+          {hasMore && (
+            <div className="mt-6 text-center">
+              <button
+                type="button"
+                onClick={() => setShowAll((v) => !v)}
+                className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-5 py-2.5 text-sm font-medium text-ink shadow-card transition-colors hover:border-amber/60 hover:text-amber"
+              >
+                {showAll ? (
+                  <>
+                    Show less
+                    <LuChevronUp size={16} aria-hidden="true" />
+                  </>
+                ) : (
+                  <>
+                    Show all {filtered.length} {filter === "All" ? "credentials" : `${filter.toLowerCase()}s`}
+                    <LuChevronDown size={16} aria-hidden="true" />
+                  </>
+                )}
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </section>
