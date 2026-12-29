@@ -11,11 +11,13 @@ import Education from "./components/Education.jsx";
 import Interests from "./components/Interests.jsx";
 import Contact from "./components/Contact.jsx";
 import BackToTop from "./components/BackToTop.jsx";
+import SideRails from "./components/SideRails.jsx";
 
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <Header />
+      <SideRails />
       <main>
         <Hero />
         <About />
