@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!google.*\\.html|sitemap\\.xml|robots\\.txt|resume\\.pdf).*)",
       "destination": "/index.html"
     }
   ],
