@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { LuMoon, LuSun } from "react-icons/lu";
 
 const links = [
@@ -16,6 +16,12 @@ const links = [
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
   const [light, setLight] = useState(() => {
     try {
       return localStorage.getItem("theme") === "light";
@@ -63,7 +69,12 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/80 bg-canvas/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-line/80 bg-canvas/90 backdrop-blur-xl print:hidden">
+      <motion.div
+        style={{ scaleX }}
+        aria-hidden="true"
+        className="h-[2px] origin-left bg-amber"
+      />
       <div className="mx-auto flex max-w-[88rem] items-center justify-between px-5 py-3.5 sm:px-8 lg:px-12">
         <a href="#top" className="flex items-center gap-3">
           <span className="flex h-9 w-9 items-center justify-center rounded-full border border-amber/50 font-display text-xs font-semibold tracking-wide text-amber">
@@ -78,9 +89,16 @@ export default function Header() {
             <a
               key={l.href}
               href={l.href}
-              className={`transition-colors hover:text-ink ${active === l.href ? "text-amber" : ""}`}
+              className={`relative py-1 transition-colors hover:text-ink ${active === l.href ? "text-amber" : ""}`}
             >
               {l.label}
+              {active === l.href && (
+                <motion.span
+                  layoutId="activeNav"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-amber"
+                />
+              )}
             </a>
           ))}
           <button

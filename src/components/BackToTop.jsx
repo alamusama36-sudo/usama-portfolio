@@ -29,7 +29,7 @@ export default function BackToTop() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 12, scale: 0.9 }}
           transition={{ duration: 0.2 }}
-          className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-card/90 text-amber shadow-card backdrop-blur transition-colors hover:border-amber hover:bg-amber hover:text-charcoal"
+          className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-card/90 text-amber shadow-card backdrop-blur transition-colors hover:border-amber hover:bg-amber hover:text-charcoal print:hidden"
         >
           <LuArrowUp size={18} aria-hidden="true" />
         </motion.button>

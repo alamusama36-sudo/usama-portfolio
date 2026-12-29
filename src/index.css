@@ -88,3 +88,29 @@ button:focus-visible {
   outline-offset: 3px;
   border-radius: 4px;
 }
+
+@media print {
+  :root,
+  html.light {
+    --color-canvas: 255 255 255;
+    --color-card: 255 255 255;
+    --color-ink: 16 24 20;
+    --color-slate: 74 90 82;
+    --color-line: 210 215 212;
+    --color-amber: 46 107 28;
+    --color-amber-soft: 240 246 236;
+    --color-amber-deep: 36 86 20;
+    --shadow-card: none;
+    --shadow-lift: none;
+  }
+
+  body {
+    background: #fff !important;
+    background-image: none !important;
+  }
+
+  section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
