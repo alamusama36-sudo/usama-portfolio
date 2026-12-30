@@ -45,7 +45,7 @@ export default function About() {
                   Abbottabad, PK
                 </span>
                 <img
-                  src="/usama.webp"
+                  src="/usama-headshot.webp"
                   alt="Portrait of Usama Alam"
                   className="aspect-[4/5] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   loading="lazy"

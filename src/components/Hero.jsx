@@ -113,15 +113,35 @@ export default function Hero() {
       <div className="hero-grid absolute inset-0 opacity-40" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-[88rem] items-center gap-12 px-5 pb-20 pt-16 sm:px-8 sm:pb-24 sm:pt-24 lg:grid-cols-[1.2fr_0.8fr] lg:px-12 lg:py-32">
         <div className="relative z-10">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-amber"
+          <motion.div
+            initial={{ opacity: 0, scale: 0.88 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.55, ease: "easeOut" }}
+            className="mb-6 flex items-center gap-4"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-amber" />
-            Civil engineer · Abbottabad, Pakistan
-          </motion.p>
+            <div className="relative h-20 w-20 shrink-0 sm:h-24 sm:w-24">
+              <span
+                aria-hidden="true"
+                className="animate-spinSlow absolute -inset-1.5 rounded-full border border-dashed border-amber/60"
+              />
+              <motion.img
+                src="/usama.webp"
+                alt="Usama Alam"
+                whileHover={{ scale: 1.06 }}
+                transition={{ duration: 0.25 }}
+                className="relative h-full w-full rounded-full border-2 border-amber/40 object-cover object-top shadow-card"
+              />
+            </div>
+            <div>
+              <p className="font-display text-base font-semibold text-ink sm:text-lg">
+                Usama Alam
+              </p>
+              <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-amber">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber" />
+                Civil Engineer · Abbottabad
+              </p>
+            </div>
+          </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
