@@ -6,11 +6,8 @@ const links = [
   { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
-  { href: "#gallery", label: "Gallery" },
   { href: "#research", label: "Research" },
   { href: "#skills", label: "Skills" },
-  { href: "#education", label: "Education" },
-  { href: "#interests", label: "Interests" },
 ];
 
 export default function Header() {
@@ -97,6 +94,7 @@ export default function Header() {
             <a
               key={l.href}
               href={l.href}
+              aria-current={active === l.href ? "location" : undefined}
               className={`relative py-1 transition-colors hover:text-ink ${active === l.href ? "text-amber" : ""}`}
             >
               {l.label}
@@ -138,6 +136,7 @@ export default function Header() {
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
+            aria-controls={open ? "mobile-nav" : undefined}
             aria-label={open ? "Close menu" : "Open menu"}
             className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-full border border-line bg-card"
           >
@@ -154,6 +153,7 @@ export default function Header() {
       <AnimatePresence>
         {open && (
           <motion.nav
+            id="mobile-nav"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}

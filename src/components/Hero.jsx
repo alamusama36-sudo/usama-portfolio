@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { LuArrowDown, LuArrowUpRight, LuBadgeCheck, LuDownload, LuMapPin } from "react-icons/lu";
+import { LuArrowDown, LuArrowUpRight, LuBadgeCheck, LuDownload, LuMail, LuMapPin } from "react-icons/lu";
 import { FaLinkedin } from "react-icons/fa";
 import { profile } from "../data.js";
 
@@ -177,6 +177,13 @@ export default function Hero() {
                 className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
+            </a>
+            <a
+              href={`mailto:${profile.email}`}
+              className="group inline-flex items-center gap-2 rounded-full border border-amber/50 bg-amber-soft/60 px-5 py-3 text-sm font-semibold text-amber-deep transition-all duration-200 hover:-translate-y-0.5 hover:border-amber hover:bg-amber hover:text-charcoal"
+            >
+              <LuMail size={16} aria-hidden="true" />
+              Contact me
             </a>
             <a
               href="/resume.pdf"

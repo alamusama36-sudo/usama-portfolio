@@ -77,6 +77,11 @@ export const projects = [
     org: "COMSATS University Islamabad, Abbottabad Campus",
     description:
       "Performed quantity surveying and cost estimation for a residential building project, including measurement of construction components, estimation of building material quantities, preparation of Bills of Quantities (BOQ), and calculation of estimated construction costs.",
+    keyWork: [
+      "Measured construction components and took off material quantities.",
+      "Prepared a Bill of Quantities (BOQ) for the residential building.",
+      "Estimated construction costs from the measured quantities.",
+    ],
     skills: ["Quantity Surveying", "Cost Estimation", "BOQ Preparation", "Quantity Take-off"],
   },
   {
@@ -85,6 +90,11 @@ export const projects = [
     org: "COMSATS University Islamabad, Abbottabad Campus",
     description:
       "Developed a construction project schedule using Primavera P6, including Work Breakdown Structure (WBS), activity sequencing, duration estimation, resource allocation, and project timeline development to organize construction activities and support execution.",
+    keyWork: [
+      "Built a Work Breakdown Structure and sequenced project activities.",
+      "Estimated activity durations and allocated resources.",
+      "Created a project timeline in Primavera P6.",
+    ],
     skills: ["Oracle Primavera P6", "Project Planning", "WBS", "Resource Allocation"],
   },
   {
@@ -93,6 +103,11 @@ export const projects = [
     org: "COMSATS University Islamabad, Abbottabad Campus",
     description:
       "Conducted a geotechnical investigation and foundation design study for a two-storey community hall—evaluating soil properties, interpreting geotechnical investigation results, assessing soil bearing capacity, and developing a suitable foundation solution.",
+    keyWork: [
+      "Evaluated soil properties and interpreted investigation results.",
+      "Assessed the soil bearing capacity for the proposed community hall.",
+      "Developed a foundation solution for the two-storey building.",
+    ],
     skills: ["Geotechnical Engineering", "Foundation Design", "Site Investigation"],
   },
 ];
@@ -102,8 +117,14 @@ export const research = {
   subtitle: "Final Year Design Project · COMSATS University Islamabad, 2025–2026",
   description:
     "Studied the compressive strength and freeze–thaw durability of paver blocks made with recycled HDPE as binder and fine aggregate, reinforced with 12 mm polypropylene fibres at 0.3%, 0.6% and 0.9% dosages. The result is a cementless, sustainable alternative for paving.",
+  parameters: [
+    { label: "Material system", value: "Recycled HDPE as binder and fine aggregate" },
+    { label: "Fibre", value: "12 mm polypropylene" },
+    { label: "Dosages tested", value: "0.3%, 0.6% and 0.9%" },
+    { label: "Evaluation", value: "Compressive strength and freeze–thaw durability" },
+  ],
   stats: [
-    { value: "18.23", unit: "MPa", label: "Compressive strength achieved" },
+    { value: "18.23", unit: "MPa", label: "Reported compressive strength" },
     { value: "0", unit: "% cement", label: "Recycled HDPE used as binder" },
     { value: "3", unit: "dosages", label: "PP fibre contents tested" },
   ],

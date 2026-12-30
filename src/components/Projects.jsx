@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   LuFolderKanban,
@@ -86,74 +87,91 @@ export default function Projects() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {selected && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setSelected(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm sm:p-6 print:hidden"
-            role="dialog"
-            aria-modal="true"
-            aria-label={selected.title}
-          >
+      {createPortal(
+        <AnimatePresence>
+          {selected && (
             <motion.div
-              initial={{ scale: 0.96, opacity: 0, y: 10 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.96, opacity: 0, y: 10 }}
+              key={selected.title}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-xl rounded-2xl border border-line bg-card p-6 shadow-lift sm:p-8"
+              onClick={() => setSelected(null)}
+              className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm sm:p-6 print:hidden"
+              role="dialog"
+              aria-modal="true"
+              aria-label={selected.title}
             >
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                aria-label="Close project details"
-                className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-canvas text-ink transition-colors hover:border-amber hover:text-amber"
+              <motion.div
+                initial={{ scale: 0.96, opacity: 0, y: 10 }}
+                animate={{ scale: 1, opacity: 1, y: 0 }}
+                exit={{ scale: 0.96, opacity: 0, y: 10 }}
+                transition={{ duration: 0.2 }}
+                onClick={(e) => e.stopPropagation()}
+                className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-2xl border border-line bg-card p-6 shadow-lift sm:p-8"
               >
-                <LuX size={18} aria-hidden="true" />
-              </button>
-              <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-soft text-amber-deep">
-                  <selected.Icon size={20} aria-hidden="true" />
-                </span>
-                <span className="rounded-full border border-line bg-canvas px-3 py-1 font-mono text-xs font-medium text-amber-deep">
-                  {selected.period}
-                </span>
-              </div>
-              <h3 className="mt-5 font-display text-2xl font-semibold leading-snug text-ink">
-                {selected.title}
-              </h3>
-              <p className="mt-1 text-sm font-medium text-slate">{selected.org}</p>
-              <div className="mt-5 border-t border-line pt-5">
-                <p className="mb-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate">
-                  Project overview
-                </p>
-                <p className="text-[15px] leading-7 text-ink/90">
-                  {selected.description}
-                </p>
-              </div>
-              <div className="mt-6">
-                <p className="mb-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate">
-                  Skills & methods
-                </p>
-                <ul className="flex flex-wrap gap-2">
-                  {selected.skills.map((s) => (
-                    <li
-                      key={s}
-                      className="rounded-lg border border-amber/25 bg-amber-soft/70 px-3 py-1 text-xs font-medium text-amber-deep"
-                    >
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                <button
+                  type="button"
+                  onClick={() => setSelected(null)}
+                  aria-label="Close project details"
+                  className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-canvas text-ink transition-colors hover:border-amber hover:text-amber"
+                >
+                  <LuX size={18} aria-hidden="true" />
+                </button>
+                <div className="flex items-center gap-3">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-soft text-amber-deep">
+                    <selected.Icon size={20} aria-hidden="true" />
+                  </span>
+                  <span className="rounded-full border border-line bg-canvas px-3 py-1 font-mono text-xs font-medium text-amber-deep">
+                    {selected.period}
+                  </span>
+                </div>
+                <h3 className="mt-5 font-display text-2xl font-semibold leading-snug text-ink">
+                  {selected.title}
+                </h3>
+                <p className="mt-1 text-sm font-medium text-slate">{selected.org}</p>
+                <div className="mt-5 border-t border-line pt-5">
+                  <p className="mb-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate">
+                    Project overview
+                  </p>
+                  <p className="text-[15px] leading-7 text-ink/90">
+                    {selected.description}
+                  </p>
+                </div>
+                <div className="mt-6">
+                  <p className="mb-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate">
+                    Key work
+                  </p>
+                  <ul className="space-y-2 text-sm leading-relaxed text-ink/90">
+                    {selected.keyWork.map((item) => (
+                      <li key={item} className="flex gap-2.5">
+                        <span className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-amber" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mt-6">
+                  <p className="mb-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate">
+                    Skills & methods
+                  </p>
+                  <ul className="flex flex-wrap gap-2">
+                    {selected.skills.map((s) => (
+                      <li
+                        key={s}
+                        className="rounded-lg border border-amber/25 bg-amber-soft/70 px-3 py-1 text-xs font-medium text-amber-deep"
+                      >
+                        {s}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </section>
   );
 }

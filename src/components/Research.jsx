@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { LuFlaskConical, LuGauge, LuRecycle, LuLayers, LuBookOpen, LuExpand, LuX } from "react-icons/lu";
 import SectionHeading from "./SheetHeading.jsx";
@@ -75,6 +76,26 @@ export default function Research() {
                     Project overview
                   </p>
                   <p className="max-w-3xl leading-relaxed text-ink/85">{research.description}</p>
+                </div>
+                <div className="mt-6">
+                  <p className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate">
+                    Study parameters
+                  </p>
+                  <dl className="grid gap-2 sm:grid-cols-2">
+                    {research.parameters.map((parameter) => (
+                      <div
+                        key={parameter.label}
+                        className="rounded-xl border border-line bg-canvas/60 px-3.5 py-3"
+                      >
+                        <dt className="font-mono text-[10px] font-medium uppercase tracking-wider text-amber-deep">
+                          {parameter.label}
+                        </dt>
+                        <dd className="mt-1 text-sm leading-relaxed text-ink">
+                          {parameter.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
                 <div className="mt-7 flex gap-4 rounded-2xl border border-amber/20 bg-amber-soft/70 p-5">
                   <LuBookOpen size={20} className="mt-0.5 shrink-0 text-amber-deep" aria-hidden="true" />
@@ -157,47 +178,51 @@ export default function Research() {
         </Reveal>
       </div>
 
-      <AnimatePresence>
-        {selected && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setSelected(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm sm:p-8"
-            role="dialog"
-            aria-modal="true"
-            aria-label={selected.title}
-          >
-            <button
-              type="button"
-              onClick={() => setSelected(null)}
-              aria-label="Close image preview"
-              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-canvas/80 text-white transition-colors hover:border-amber hover:text-amber"
-            >
-              <LuX size={20} aria-hidden="true" />
-            </button>
-            <motion.figure
-              initial={{ scale: 0.96, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.96, opacity: 0 }}
+      {createPortal(
+        <AnimatePresence>
+          {selected && (
+            <motion.div
+              key={selected.image}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              onClick={(e) => e.stopPropagation()}
-              className="max-h-[90vh] max-w-4xl overflow-hidden rounded-2xl border border-line bg-card"
+              onClick={() => setSelected(null)}
+              className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm sm:p-8"
+              role="dialog"
+              aria-modal="true"
+              aria-label={selected.title}
             >
-              <img
-                src={selected.image}
-                alt={selected.alt}
-                className="max-h-[78vh] w-auto object-contain"
-              />
-              <figcaption className="border-t border-line px-5 py-3 text-center font-display text-sm font-semibold text-ink">
-                {selected.title}
-              </figcaption>
-            </motion.figure>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <button
+                type="button"
+                onClick={() => setSelected(null)}
+                aria-label="Close image preview"
+                className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-canvas/80 text-white transition-colors hover:border-amber hover:text-amber"
+              >
+                <LuX size={20} aria-hidden="true" />
+              </button>
+              <motion.figure
+                initial={{ scale: 0.96, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.96, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                onClick={(e) => e.stopPropagation()}
+                className="max-h-[90vh] max-w-4xl overflow-hidden rounded-2xl border border-line bg-card"
+              >
+                <img
+                  src={selected.image}
+                  alt={selected.alt}
+                  className="max-h-[78vh] w-auto object-contain"
+                />
+                <figcaption className="border-t border-line px-5 py-3 text-center font-display text-sm font-semibold text-ink">
+                  {selected.title}
+                </figcaption>
+              </motion.figure>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </section>
   );
 }
