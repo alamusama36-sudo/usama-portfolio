@@ -17,7 +17,7 @@ export default function CursorGlow() {
       y = e.clientY;
       if (rafId !== null) return;
       rafId = requestAnimationFrame(() => {
-        el.style.background = `radial-gradient(520px circle at ${x}px ${y}px, var(--cursor-glow), transparent 70%)`;
+        el.style.background = `radial-gradient(850px circle at ${x}px ${y}px, var(--cursor-glow), transparent 72%)`;
         el.style.opacity = "1";
         rafId = null;
       });
