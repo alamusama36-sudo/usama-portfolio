@@ -125,7 +125,7 @@ export default function Hero() {
                 className="animate-spinSlow absolute -inset-1.5 rounded-full border border-dashed border-amber/60"
               />
               <motion.img
-                src="/usama.webp"
+                src="/usama-headshot.webp"
                 alt="Usama Alam"
                 whileHover={{ scale: 1.06 }}
                 transition={{ duration: 0.25 }}
