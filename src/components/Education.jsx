@@ -77,7 +77,7 @@ export default function Education() {
                   role="tab"
                   aria-selected={filter === f}
                   onClick={() => handleFilterChange(f)}
-                  className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                  className={`min-h-11 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                     filter === f
                       ? "border-amber bg-amber text-charcoal"
                       : "border-line bg-card text-slate hover:border-amber/50 hover:text-ink"
@@ -113,7 +113,7 @@ export default function Education() {
                         href={c.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-amber transition-colors hover:text-amber-deep"
+                        className="mt-2 inline-flex min-h-11 items-center gap-1 py-2 text-xs font-medium text-amber transition-colors hover:text-amber-deep"
                       >
                         Verify credential{c.credentialId ? ` · ID ${c.credentialId}` : ""}
                         <LuArrowUpRight size={13} aria-hidden="true" />
@@ -130,7 +130,7 @@ export default function Education() {
               <button
                 type="button"
                 onClick={() => setShowAll((v) => !v)}
-                className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-5 py-2.5 text-sm font-medium text-ink shadow-card transition-colors hover:border-amber/60 hover:text-amber"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-card px-5 py-2.5 text-sm font-medium text-ink shadow-card transition-colors hover:border-amber/60 hover:text-amber"
               >
                 {showAll ? (
                   <>

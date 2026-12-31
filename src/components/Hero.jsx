@@ -127,6 +127,8 @@ export default function Hero() {
               <motion.img
                 src="/usama-headshot.webp"
                 alt="Usama Alam"
+                width="400"
+                height="400"
                 whileHover={{ scale: 1.06 }}
                 transition={{ duration: 0.25 }}
                 className="relative h-full w-full rounded-full border-2 border-amber/40 object-cover object-top shadow-card"
@@ -151,16 +153,13 @@ export default function Hero() {
             Building with
             <span className="block text-amber">intent.</span>
           </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.16, duration: 0.55 }}
+          <p
             className="mt-7 max-w-xl text-base leading-7 text-slate sm:text-lg sm:leading-8"
           >
             I’m <span className="font-medium text-ink">Usama Alam</span>, a PEC
             registered civil engineer focused on thoughtful site execution,
             practical project planning, and resilient materials.
-          </motion.p>
+          </p>
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -261,7 +260,7 @@ export default function Hero() {
                 </motion.div>
               </AnimatePresence>
 
-              <div className="flex items-end justify-between gap-4 border-t border-line pt-4">
+              <div className="flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={current.id}
@@ -274,7 +273,7 @@ export default function Hero() {
                     <p className="mt-1 text-xs text-slate">{current.subtitle}</p>
                   </motion.div>
                 </AnimatePresence>
-                <div className="flex items-center gap-1.5" role="tablist" aria-label="Blueprint slides">
+                <div className="flex items-center gap-1.5 self-end sm:self-auto" role="tablist" aria-label="Blueprint slides">
                   {slides.map((s, idx) => (
                     <button
                       key={s.id}
@@ -283,12 +282,17 @@ export default function Hero() {
                       aria-selected={idx === activeSlide}
                       aria-label={`Show ${s.title}`}
                       onClick={() => setActiveSlide(idx)}
-                      className={`h-1.5 rounded-full transition-all duration-300 ${
-                        idx === activeSlide
-                          ? "w-5 bg-amber"
-                          : "w-1.5 bg-line hover:bg-slate"
-                      }`}
-                    />
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`h-1.5 rounded-full transition-all duration-300 ${
+                          idx === activeSlide
+                            ? "w-5 bg-amber"
+                            : "w-1.5 bg-line"
+                        }`}
+                      />
+                    </button>
                   ))}
                   <span className="ml-1.5 font-mono text-[11px] text-amber">{current.id}</span>
                 </div>

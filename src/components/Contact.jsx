@@ -48,7 +48,7 @@ export default function Contact() {
                   type="button"
                   onClick={handleCopy}
                   aria-label="Copy email address"
-                  className="inline-flex items-center gap-2 rounded-full border border-line bg-canvas/70 px-5 py-3.5 text-sm font-medium text-ink transition-colors hover:border-amber/60 hover:text-amber"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-canvas/70 px-5 py-3.5 text-sm font-medium text-ink transition-colors hover:border-amber/60 hover:text-amber"
                 >
                   {copied ? (
                     <>
@@ -66,7 +66,7 @@ export default function Contact() {
               <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-slate">
                 <a
                   href={`tel:${profile.phone.replace(/\s+/g, "")}`}
-                  className="inline-flex items-center gap-2 transition-colors hover:text-ink"
+                  className="inline-flex min-h-11 items-center gap-2 py-2 transition-colors hover:text-ink"
                 >
                   <LuPhone size={16} className="text-amber" aria-hidden="true" />
                   {profile.phone}
@@ -83,7 +83,7 @@ export default function Contact() {
                   href={profile.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 transition-colors hover:text-ink"
+                  className="inline-flex min-h-11 items-center gap-2 py-2 transition-colors hover:text-ink"
                 >
                   <FaLinkedin size={16} className="text-amber" aria-hidden="true" />
                   LinkedIn

@@ -82,7 +82,7 @@ export default function Header() {
       />
       <div className="mx-auto flex max-w-[88rem] items-center justify-between px-5 py-3.5 sm:px-8 lg:px-12">
         <a href="#top" className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-amber/50 font-display text-xs font-semibold tracking-wide text-amber">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full border border-amber/50 font-display text-xs font-semibold tracking-wide text-amber">
             UA
           </span>
           <span className="font-display text-sm font-semibold tracking-tight text-ink sm:text-base">
@@ -112,13 +112,13 @@ export default function Header() {
             onClick={() => setLight((v) => !v)}
             aria-label={light ? "Switch to dark mode" : "Switch to light mode"}
             title={light ? "Switch to dark mode" : "Switch to light mode"}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-card text-ink transition-colors hover:border-amber/60 hover:text-amber"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-card text-ink transition-colors hover:border-amber/60 hover:text-amber"
           >
             {light ? <LuMoon size={16} aria-hidden="true" /> : <LuSun size={16} aria-hidden="true" />}
           </button>
           <a
             href="#contact"
-            className="rounded-full bg-amber px-4 py-2 text-xs font-semibold text-charcoal transition-colors hover:bg-ink hover:text-canvas"
+            className="min-h-11 rounded-full bg-amber px-4 py-2 text-xs font-semibold text-charcoal transition-colors hover:bg-ink hover:text-canvas"
           >
             Let’s talk
           </a>
@@ -128,7 +128,7 @@ export default function Header() {
             type="button"
             onClick={() => setLight((v) => !v)}
             aria-label={light ? "Switch to dark mode" : "Switch to light mode"}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card text-ink transition-colors hover:border-amber/60 hover:text-amber"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-card text-ink transition-colors hover:border-amber/60 hover:text-amber"
           >
             {light ? <LuMoon size={17} aria-hidden="true" /> : <LuSun size={17} aria-hidden="true" />}
           </button>
@@ -138,7 +138,7 @@ export default function Header() {
             aria-expanded={open}
             aria-controls={open ? "mobile-nav" : undefined}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-full border border-line bg-card"
+            className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-full border border-line bg-card"
           >
             <span
               className={`h-[2px] w-5 rounded bg-ink transition-transform ${open ? "translate-y-[7px] rotate-45" : ""}`}

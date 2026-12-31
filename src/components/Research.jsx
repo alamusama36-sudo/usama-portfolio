@@ -197,7 +197,7 @@ export default function Research() {
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Close image preview"
-                className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-canvas/80 text-white transition-colors hover:border-amber hover:text-amber"
+                className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-canvas/80 text-white transition-colors hover:border-amber hover:text-amber"
               >
                 <LuX size={20} aria-hidden="true" />
               </button>

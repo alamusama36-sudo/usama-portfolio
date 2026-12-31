@@ -114,7 +114,7 @@ export default function Projects() {
                   type="button"
                   onClick={() => setSelected(null)}
                   aria-label="Close project details"
-                  className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-canvas text-ink transition-colors hover:border-amber hover:text-amber"
+                  className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-canvas text-ink transition-colors hover:border-amber hover:text-amber"
                 >
                   <LuX size={18} aria-hidden="true" />
                 </button>

@@ -47,6 +47,8 @@ export default function About() {
                 <img
                   src="/usama.webp"
                   alt="Portrait of Usama Alam"
+                  width="949"
+                  height="960"
                   className="aspect-[4/5] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   loading="lazy"
                 />
@@ -64,7 +66,7 @@ export default function About() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="View Usama Alam on LinkedIn"
-                    className="group/btn flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-black/30 text-white backdrop-blur transition-all duration-200 hover:border-amber hover:bg-amber hover:text-charcoal"
+                    className="group/btn flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-black/30 text-white backdrop-blur transition-all duration-200 hover:border-amber hover:bg-amber hover:text-charcoal"
                   >
                     <LuArrowUpRight
                       size={18}
