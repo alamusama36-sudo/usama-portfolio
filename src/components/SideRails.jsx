@@ -1,4 +1,4 @@
-import { LuDownload, LuLinkedin, LuMail, LuPhone } from "react-icons/lu";
+import { LuDownload, LuLinkedin, LuMail } from "react-icons/lu";
 import { profile } from "../data.js";
 
 export default function SideRails() {
@@ -26,14 +26,6 @@ export default function SideRails() {
           className="text-slate transition-all duration-200 hover:-translate-y-1 hover:text-amber"
         >
           <LuMail size={26} strokeWidth={1.8} aria-hidden="true" />
-        </a>
-        <a
-          href={`tel:${profile.phone.replace(/\s+/g, "")}`}
-          aria-label="Call Usama Alam"
-          title={profile.phone}
-          className="text-slate transition-all duration-200 hover:-translate-y-1 hover:text-amber"
-        >
-          <LuPhone size={25} strokeWidth={1.8} aria-hidden="true" />
         </a>
         <a
           href="/resume.pdf"

@@ -1,22 +1,10 @@
-import { useState } from "react";
-import { LuMail, LuPhone, LuMapPin, LuBadgeCheck, LuCopy, LuCheck } from "react-icons/lu";
+import { LuMail, LuMapPin, LuBadgeCheck } from "react-icons/lu";
 import { FaLinkedin } from "react-icons/fa";
 import Reveal from "./Reveal.jsx";
 import { profile } from "../data.js";
 
 export default function Contact() {
   const year = new Date().getFullYear();
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Clipboard API unavailable; ignore silently
-    }
-  };
 
   return (
     <section id="contact" className="scroll-mt-24">
@@ -36,41 +24,22 @@ export default function Contact() {
                 roles, and research collaborations. Whether you have a role, a
                 project, or just want to connect, my inbox is open.
               </p>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <div className="mt-8 flex flex-col items-center justify-center gap-3">
                 <a
                   href={`mailto:${profile.email}`}
-                  className="inline-flex items-center gap-2.5 rounded-full border border-amber bg-amber-soft/80 px-8 py-3.5 text-sm font-semibold text-amber-deep transition-all duration-200 hover:-translate-y-0.5 hover:bg-amber hover:text-charcoal sm:px-10"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-amber bg-amber-soft/80 px-9 py-3.5 text-sm font-semibold text-amber-deep transition-all duration-200 hover:-translate-y-0.5 hover:bg-amber hover:text-charcoal"
                 >
                   <LuMail size={17} aria-hidden="true" />
                   Say Hello
                 </a>
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  aria-label="Copy email address"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-canvas/70 px-5 py-3.5 text-sm font-medium text-ink transition-colors hover:border-amber/60 hover:text-amber"
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="font-mono text-xs tracking-wide text-slate transition-colors hover:text-amber"
                 >
-                  {copied ? (
-                    <>
-                      <LuCheck size={16} className="text-amber" aria-hidden="true" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <LuCopy size={16} aria-hidden="true" />
-                      Copy email
-                    </>
-                  )}
-                </button>
+                  {profile.email}
+                </a>
               </div>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-slate">
-                <a
-                  href={`tel:${profile.phone.replace(/\s+/g, "")}`}
-                  className="inline-flex min-h-11 items-center gap-2 py-2 transition-colors hover:text-ink"
-                >
-                  <LuPhone size={16} className="text-amber" aria-hidden="true" />
-                  {profile.phone}
-                </a>
                 <span className="inline-flex items-center gap-2">
                   <LuMapPin size={16} className="text-amber" aria-hidden="true" />
                   {profile.location}
@@ -83,7 +52,7 @@ export default function Contact() {
                   href={profile.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 py-2 transition-colors hover:text-ink"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-ink"
                 >
                   <FaLinkedin size={16} className="text-amber" aria-hidden="true" />
                   LinkedIn

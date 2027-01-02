@@ -4,7 +4,6 @@ export const profile = {
   credentials: "BSc Civil Engineering · PEC Registered Engineer",
   location: "Abbottabad, Khyber Pakhtunkhwa, Pakistan",
   email: "alamusama36@gmail.com",
-  phone: "+92 314 8041581",
   linkedin: "https://www.linkedin.com/in/engr-usama-alam-4b6393188/",
   hobbies: ["Hiking", "Traveling"],
   about: [
